@@ -30,6 +30,7 @@ h1{font-family:Newsreader,serif;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1
 .chip[aria-pressed="true"]{color:#061014;background:var(--gold);border-color:var(--gold);font-weight:700}
 .grid{display:grid;grid-template-columns:1fr;gap:16px;padding:26px 0}
 @media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.controls{position:static}.filter-label{flex-basis:72px}}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px}
 .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
 .tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}.tag.free{color:var(--teal);border-color:rgba(117,209,202,.5)}
