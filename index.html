@@ -642,7 +642,7 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
 .lang-toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
 .lang-toggle button { font: inherit; font-size: 0.8rem; cursor: pointer; padding: 5px 12px; border: 0; background: transparent; color: var(--muted); }
 .lang-toggle button[aria-pressed="true"] { color: #061014; background: linear-gradient(135deg, #a6e0da, #75c9c3); font-weight: 600; }
-@media (max-width: 760px) { nav { gap: 14px; } .lang-toggle button { padding: 4px 9px; } }
+@media (max-width: 760px) { nav { display: flex; gap: 14px; } nav a { display: none; } .lang-toggle button { padding: 4px 9px; } }
   </style>
 </head>
 <body>
