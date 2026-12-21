@@ -638,6 +638,11 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
 .subject-list li { padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid rgba(128,168,190,0.10); }
 .subject-list li:last-child { border-bottom: 0; }
 .subject-list li::before { content: "·"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+
+.lang-toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+.lang-toggle button { font: inherit; font-size: 0.8rem; cursor: pointer; padding: 5px 12px; border: 0; background: transparent; color: var(--muted); }
+.lang-toggle button[aria-pressed="true"] { color: #061014; background: linear-gradient(135deg, #a6e0da, #75c9c3); font-weight: 600; }
+@media (max-width: 760px) { nav { gap: 14px; } .lang-toggle button { padding: 4px 9px; } }
   </style>
 </head>
 <body>
@@ -649,6 +654,10 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
         <a href="#courses">课程</a>
         <a href="#materials">讲义与资料</a>
         <a href="#contact">联系</a>
+        <span class="lang-toggle" role="group" aria-label="Language / 语言">
+          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </span>
       </nav>
     </div>
   </header>
@@ -658,7 +667,7 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
       <div class="hero-copy">
         <p class="eyebrow">Physics · Mathematics · Teaching</p>
         <h1>Ivyonne Wang</h1>
-        <p class="lead">
+        <p class="lead" data-en-html="Independent physics and mathematics teacher offering <strong>AP</strong>, <strong>A-Level</strong> and <strong>IB</strong> mathematics and physics, plus competition coaching: AMC, AIME, STEP, Physics Bowl, BPhO, and HiMCM / IMMC mathematical modelling. Course <strong>handouts</strong>, <strong>exercises</strong> and <strong>reference materials</strong> are collected here.">
           独立物理与数学教师，按 <strong>AP</strong>、<strong>A-Level</strong> 与 <strong>IB</strong> 三个体系教授数学和物理，并辅导数学、物理竞赛：AMC、AIME、STEP、Physics Bowl（物理碗）、BPhO，以及 HiMCM、IMMC 数学建模。
           这里集中存放我的<strong>课程讲义</strong>、<strong>习题</strong>和<strong>参考资料</strong>。
         </p>
@@ -938,6 +947,57 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
         });
       });
     })();
+  </script>
+
+  <script>
+  (function () {
+    var EN = {"Ivyonne Wang | 物理与数学 · 课程讲义": "Ivyonne Wang | Physics & Mathematics · Course Handouts", "关于": "About", "课程": "Courses", "讲义与资料": "Handouts & Resources", "联系": "Contact", "数学与物理竞赛": "Mathematics & Physics Competitions", "联系我": "Contact me", "AP 数学与物理": "AP Mathematics & Physics", "数学：Precalculus、Calculus AB / BC、Statistics。物理：Physics 1、Physics 2、Physics C: Mechanics、Physics C: Electricity and Magnetism。": "Mathematics: Precalculus, Calculus AB / BC, Statistics. Physics: Physics 1, Physics 2, Physics C: Mechanics, Physics C: Electricity and Magnetism.", "A-Level 数学与物理": "A-Level Mathematics & Physics", "IGCSE：Mathematics、Additional Mathematics、Physics。AS / A Level：Mathematics、Further Mathematics、Physics。": "IGCSE: Mathematics, Additional Mathematics, Physics. AS / A Level: Mathematics, Further Mathematics, Physics.", "IB 数学与物理": "IB Mathematics & Physics", "MYP：Mathematics、Sciences。DP：Mathematics AA / AI（SL / HL）、Physics（SL / HL）。": "MYP: Mathematics, Sciences. DP: Mathematics AA / AI (SL / HL), Physics (SL / HL).", "关于我": "About me", "我以独立教师身份按 AP、A-Level 与 IB 三个体系教数学和物理，具体科目见下方「课程」；同时辅导数学竞赛（AMC、AIME、STEP）、物理竞赛（Physics Bowl 物理碗、BPhO），以及 HiMCM、IMMC 数学建模竞赛课程。": "I teach mathematics and physics as an independent teacher across the AP, A-Level and IB curricula — see Courses below for the specific subjects. I also coach mathematics competitions (AMC, AIME, STEP), physics competitions (Physics Bowl, BPhO), and HiMCM / IMMC mathematical modelling.", "每门课的讲义和资料都整理在下面的「讲义与资料」里。": "Handouts and materials for each course are organised under Handouts & Resources below.", "AP 数学": "AP Mathematics", "AP 物理": "AP Physics", "A-Level 数学": "A-Level Mathematics", "A-Level 物理": "A-Level Physics", "IB 数学": "IB Mathematics", "IB 物理": "IB Physics", "资料整理中": "Materials in preparation", "数学竞赛 · 入学考试": "Mathematics competitions · Admissions tests", "数学竞赛": "Mathematics Competitions", "物理竞赛": "Physics Competitions", "Physics Bowl（物理碗）": "Physics Bowl", "数学建模竞赛": "Mathematical Modelling Competition", "IMMC 国际数学建模挑战赛": "IMMC — International Mathematical Modeling Challenge", "备赛课程，配有 2021–2026 历年真题导航。": "Competition course with a guide to the 2021–2026 past problems.", "IMMC 备赛导航 ↗": "IMMC Guide ↗", "HiMCM 美国高中数学建模竞赛": "HiMCM — High School Mathematical Contest in Modeling", "备赛课程。": "Competition course.", "按科目筛选。新讲义会陆续加到这里。": "Filter by subject. New handouts will be added here.", "全部": "All", "数学建模": "Mathematical Modelling", "物理": "Physics", "数学": "Mathematics", "数学建模 · IMMC": "Mathematical Modelling · IMMC", "IMMC 备赛导航｜2021–2026 历年真题": "IMMC Guide | 2021–2026 Past Problems", "历年赛题汇总与备赛指引，网页版。": "Past problems and preparation guidance, online.", "打开 ↗": "Open ↗", "数学建模 · HiMCM": "Mathematical Modelling · HiMCM", "HiMCM 课程讲义": "HiMCM Course Handouts", "即将上传。": "Coming soon.", "即将上传": "Coming soon", "AP / A-Level / IB 物理讲义": "AP / A-Level / IB Physics Handouts", "AP / A-Level / IB 数学讲义": "AP / A-Level / IB Mathematics Handouts", "关于课程的问题，欢迎联系我。": "Questions about courses? Get in touch.", "想索取讲义、咨询课程，可以通过下面的方式找到我。": "For handouts or course enquiries, you can reach me here.", "微信：wyy15392986696": "WeChat: wyy15392986696"};
+    var ARIA = {"主导航": "Main navigation", "教授科目": "Subjects taught", "教授体系与科目": "Curricula and subjects", "按科目筛选": "Filter by subject"};
+    var nodes = [];
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (n.parentElement && n.parentElement.closest('script, style, .lang-toggle')) continue;
+      var key = n.nodeValue.replace(/\s+/g, ' ').trim();
+      if (key && EN[key]) nodes.push({ node: n, zh: n.nodeValue, en: EN[key] });
+    }
+    var htmlEls = Array.prototype.map.call(document.querySelectorAll('[data-en-html]'), function (el) {
+      return { el: el, zh: el.innerHTML, en: el.getAttribute('data-en-html') };
+    });
+    var ariaEls = Array.prototype.map.call(document.querySelectorAll('[aria-label]'), function (el) {
+      var zh = el.getAttribute('aria-label');
+      return ARIA[zh] ? { el: el, zh: zh, en: ARIA[zh] } : null;
+    }).filter(Boolean);
+    var zhTitle = document.title;
+    var meta = document.querySelector('meta[name="description"]');
+    var zhMeta = meta ? meta.getAttribute('content') : '';
+    var enMeta = 'Teaching homepage of Ivyonne Wang: AP, A-Level and IB mathematics and physics, plus HiMCM / IMMC mathematical modelling handouts and resources.';
+    function setLang(lang) {
+      var en = lang === 'en';
+      nodes.forEach(function (it) {
+        if (en) {
+          var lead = it.zh.match(/^\s*/)[0], trail = it.zh.match(/\s*$/)[0];
+          it.node.nodeValue = lead + it.en + trail;
+        } else { it.node.nodeValue = it.zh; }
+      });
+      htmlEls.forEach(function (it) { it.el.innerHTML = en ? it.en : it.zh; });
+      ariaEls.forEach(function (it) { it.el.setAttribute('aria-label', en ? it.en : it.zh); });
+      document.title = en ? EN[zhTitle] : zhTitle;
+      if (meta) meta.setAttribute('content', en ? enMeta : zhMeta);
+      document.documentElement.lang = en ? 'en' : 'zh-CN';
+      document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+      });
+      try { localStorage.setItem('teaching-lang', lang); } catch (e) {}
+    }
+    document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+    var param = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('teaching-lang'); } catch (e) {}
+    setLang(param === 'en' || param === 'zh' ? param : (saved === 'en' ? 'en' : 'zh'));
+  })();
   </script>
 </body>
 </html>
