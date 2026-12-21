@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ivyonne Wang 的教学主页：物理、数学与数学建模竞赛课程的讲义和资料。" />
+  <meta name="description" content="Ivyonne Wang 的教学主页：AP、A-Level 与 IB 数学、物理课程，以及 HiMCM、IMMC 数学建模竞赛的讲义和资料。" />
   <title>Ivyonne Wang | 物理与数学 · 课程讲义</title>
   <meta name="claude:search" content="A teacher's personal homepage for physics and mathematics, in Chinese, with sections for courses, handouts and resources, and contact details. Visitors browse courses and filter course materials by subject. Dark night-sky theme with gold and teal accents, serif headings and a chalkboard-style physics and math diagram. Also called a teaching portfolio or course materials page." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,7 +263,7 @@ h3 { font-size: 1.14rem; line-height: 1.35; color: #eef4f6; }
   border: 1px solid rgba(171, 209, 220, 0.23);
   border-radius: 30px;
   background-color: #091019;
-  
+  background-image: url("portrait.jpg?v=20260819-hq3");
   background-size: cover;
   background-position: center;
   aspect-ratio: 1092 / 1486;
@@ -399,7 +399,7 @@ h3 { font-size: 1.14rem; line-height: 1.35; color: #eef4f6; }
   background:
     radial-gradient(circle at 50% 48%, rgba(103, 205, 198, 0.09), transparent 55%),
     radial-gradient(circle at 72% 22%, rgba(134, 121, 218, 0.08), transparent 38%),
-    none;
+    url("insertion.png") center / contain no-repeat;
   box-shadow:
     inset 0 0 42px rgba(82, 170, 170, 0.035),
     0 18px 50px rgba(0,0,0,0.16);
@@ -634,6 +634,10 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
 @media (max-width: 760px) { .hero-visual { width: min(100%, 360px); } }
 .board .mid { font: 600 15px "Newsreader", serif; fill: #f4ead2; }
 
+.subject-list { margin: 4px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
+.subject-list li { padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid rgba(128,168,190,0.10); }
+.subject-list li:last-child { border-bottom: 0; }
+.subject-list li::before { content: "·"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -655,13 +659,13 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
         <p class="eyebrow">Physics · Mathematics · Teaching</p>
         <h1>Ivyonne Wang</h1>
         <p class="lead">
-          独立物理与数学教师，教授<strong>国际课程体系</strong>下整个 <strong>K12</strong> 阶段的数学和物理，以及对应的数学、物理竞赛。
+          独立物理与数学教师，按 <strong>AP</strong>、<strong>A-Level</strong> 与 <strong>IB</strong> 三个体系教授数学和物理，并辅导数学、物理竞赛：AMC、AIME、STEP、Physics Bowl（物理碗）、BPhO，以及 HiMCM、IMMC 数学建模。
           这里集中存放我的<strong>课程讲义</strong>、<strong>习题</strong>和<strong>参考资料</strong>。
         </p>
         <div class="hero-meta" aria-label="教授科目">
-          <span>物理</span>
-          <span>数学</span>
-          <span>K12 国际课程</span>
+          <span>AP</span>
+          <span>A-Level</span>
+          <span>IB</span>
           <span>数学与物理竞赛</span>
         </div>
         <div class="hero-links">
@@ -705,26 +709,26 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
       </div>
     </section>
 
-    <section class="focus-band container" aria-label="教授科目">
+    <section class="focus-band container" aria-label="教授体系与科目">
       <article class="focus-item">
-        <span class="sym">F</span>
+        <span class="sym">AP</span>
         <div>
-          <h2>物理</h2>
-          <p>K12 全阶段国际课程物理，以及对应的物理竞赛。</p>
+          <h2>AP 数学与物理</h2>
+          <p>数学：Precalculus、Calculus AB / BC、Statistics。物理：Physics 1、Physics 2、Physics C: Mechanics、Physics C: Electricity and Magnetism。</p>
         </div>
       </article>
       <article class="focus-item">
-        <span class="sym">ƒ</span>
+        <span class="sym">A*</span>
         <div>
-          <h2>数学</h2>
-          <p>K12 全阶段国际课程数学，以及对应的数学竞赛。</p>
+          <h2>A-Level 数学与物理</h2>
+          <p>IGCSE：Mathematics、Additional Mathematics、Physics。AS / A Level：Mathematics、Further Mathematics、Physics。</p>
         </div>
       </article>
       <article class="focus-item">
-        <span class="sym">∑</span>
+        <span class="sym">IB</span>
         <div>
-          <h2>数学建模</h2>
-          <p>HiMCM、IMMC 竞赛课程与历年真题导航。</p>
+          <h2>IB 数学与物理</h2>
+          <p>MYP：Mathematics、Sciences。DP：Mathematics AA / AI（SL / HL）、Physics（SL / HL）。</p>
         </div>
       </article>
     </section>
@@ -736,7 +740,7 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
       </div>
       <div class="prose">
         <p>
-          我以独立教师身份教国际课程体系下整个 K12 阶段的数学和物理，以及对应的数学、物理竞赛，其中包括 HiMCM、IMMC 数学建模竞赛课程。
+          我以独立教师身份按 AP、A-Level 与 IB 三个体系教数学和物理，具体科目见下方「课程」；同时辅导数学竞赛（AMC、AIME、STEP）、物理竞赛（Physics Bowl 物理碗、BPhO），以及 HiMCM、IMMC 数学建模竞赛课程。
         </p>
       </div>
     </section>
@@ -753,21 +757,84 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
 
         <div class="course-grid">
           <article class="project-card course-card">
-            <p class="project-kicker">物理 · K12 国际课程</p>
-            <h3>K12 物理</h3>
-            <p>覆盖 K12 全阶段的国际课程物理。</p>
+            <p class="project-kicker">AP · Mathematics</p>
+            <h3>AP 数学</h3>
+            <ul class="subject-list">
+              <li>AP Precalculus</li>
+              <li>AP Calculus AB</li>
+              <li>AP Calculus BC</li>
+              <li>AP Statistics</li>
+            </ul>
             <div class="card-links"><span class="soon">资料整理中</span></div>
           </article>
           <article class="project-card course-card">
-            <p class="project-kicker">数学 · K12 国际课程</p>
-            <h3>K12 数学</h3>
-            <p>覆盖 K12 全阶段的国际课程数学。</p>
+            <p class="project-kicker">AP · Physics</p>
+            <h3>AP 物理</h3>
+            <ul class="subject-list">
+              <li>AP Physics 1</li>
+              <li>AP Physics 2</li>
+              <li>AP Physics C: Mechanics</li>
+              <li>AP Physics C: Electricity and Magnetism</li>
+            </ul>
             <div class="card-links"><span class="soon">资料整理中</span></div>
           </article>
           <article class="project-card course-card">
-            <p class="project-kicker">竞赛</p>
-            <h3>数学与物理竞赛</h3>
-            <p>与国际课程对应的数学、物理竞赛辅导。</p>
+            <p class="project-kicker">IGCSE / AS / A Level · Mathematics</p>
+            <h3>A-Level 数学</h3>
+            <ul class="subject-list">
+              <li>IGCSE Mathematics</li>
+              <li>IGCSE Additional Mathematics</li>
+              <li>AS / A Level Mathematics</li>
+              <li>AS / A Level Further Mathematics</li>
+            </ul>
+            <div class="card-links"><span class="soon">资料整理中</span></div>
+          </article>
+          <article class="project-card course-card">
+            <p class="project-kicker">IGCSE / AS / A Level · Physics</p>
+            <h3>A-Level 物理</h3>
+            <ul class="subject-list">
+              <li>IGCSE Physics</li>
+              <li>AS Level Physics</li>
+              <li>A Level Physics</li>
+            </ul>
+            <div class="card-links"><span class="soon">资料整理中</span></div>
+          </article>
+          <article class="project-card course-card">
+            <p class="project-kicker">IB MYP / DP · Mathematics</p>
+            <h3>IB 数学</h3>
+            <ul class="subject-list">
+              <li>MYP Mathematics</li>
+              <li>DP Mathematics AA（SL / HL）</li>
+              <li>DP Mathematics AI（SL / HL）</li>
+            </ul>
+            <div class="card-links"><span class="soon">资料整理中</span></div>
+          </article>
+          <article class="project-card course-card">
+            <p class="project-kicker">IB MYP / DP · Physics</p>
+            <h3>IB 物理</h3>
+            <ul class="subject-list">
+              <li>MYP Sciences</li>
+              <li>DP Physics（SL / HL）</li>
+            </ul>
+            <div class="card-links"><span class="soon">资料整理中</span></div>
+          </article>
+          <article class="project-card course-card">
+            <p class="project-kicker">数学竞赛 · 入学考试</p>
+            <h3>数学竞赛</h3>
+            <ul class="subject-list">
+              <li>AMC 8 / 10 / 12</li>
+              <li>AIME</li>
+              <li>STEP 2 / STEP 3</li>
+            </ul>
+            <div class="card-links"><span class="soon">资料整理中</span></div>
+          </article>
+          <article class="project-card course-card">
+            <p class="project-kicker">物理竞赛</p>
+            <h3>物理竞赛</h3>
+            <ul class="subject-list">
+              <li>Physics Bowl（物理碗）</li>
+              <li>BPhO（British Physics Olympiad）</li>
+            </ul>
             <div class="card-links"><span class="soon">资料整理中</span></div>
           </article>
           <article class="project-card course-card">
@@ -824,7 +891,7 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
         <li class="material placeholder" data-subject="physics">
           <span class="subject">物理</span>
           <div>
-            <h3>物理讲义</h3>
+            <h3>AP / A-Level / IB 物理讲义</h3>
             <p>即将上传。</p>
           </div>
           <span class="soon">即将上传</span>
@@ -832,7 +899,7 @@ h1 { font-size: clamp(3.6rem, 7.2vw, 6.4rem); }
         <li class="material placeholder" data-subject="math">
           <span class="subject">数学</span>
           <div>
-            <h3>数学讲义</h3>
+            <h3>AP / A-Level / IB 数学讲义</h3>
             <p>即将上传。</p>
           </div>
           <span class="soon">即将上传</span>
