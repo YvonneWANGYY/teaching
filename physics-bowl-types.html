@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Bowl Question Types by Topic — Ivyonne Wang</title>
+<meta name="description" content="Physics Bowl question-type guide: recognition signals, solution routines and common traps, organised by topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1116;--panel:#111a21;--panel2:#16222b;--line:rgba(168,196,214,.16);--text:#e8eef2;--muted:#9fb2bf;--gold:#f0c36a;--teal:#75d1ca}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+a{color:var(--teal)} .wrap{width:min(100% - 32px,1080px);margin:0 auto}
+header{position:sticky;top:0;background:rgba(11,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px}
+.brand{font-family:Newsreader,serif;font-size:1.25rem;color:var(--text);text-decoration:none}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.toggle button{font:inherit;font-size:.82rem;padding:5px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:linear-gradient(135deg,#a6e0da,#75c9c3);color:#061014;font-weight:700}
+.hero{padding:56px 0 28px}.eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+h1{font-family:Newsreader,serif;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.35em 0}
+.lead{color:var(--muted);max-width:720px;font-size:1.05rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.stat{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--panel)}
+.stat b{color:var(--gold)}
+.controls{position:sticky;top:57px;background:rgba(11,17,22,.95);padding:14px 0;border-bottom:1px solid var(--line);z-index:4}
+.controls input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{color:#061014;background:var(--gold);border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;padding:26px 0}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}.tag.free{color:var(--teal);border-color:rgba(117,209,202,.5)}.tag.paid{color:var(--gold);border-color:rgba(240,195,106,.5)}
+.card h2{font-family:Newsreader,serif;font-size:1.45rem;margin:.55em 0 .15em;line-height:1.2}
+.zh{color:var(--muted);font-size:.92rem}.points{color:#d6e1e5}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--teal);font-weight:700}
+h3{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+ol,ul{margin:6px 0;padding-left:1.25em;color:#d6e1e5}.small{color:var(--muted);font-size:.92rem}
+.locked{position:relative}.lockbox{margin-top:14px;border:1px dashed rgba(240,195,106,.55);border-radius:14px;padding:16px;background:rgba(240,195,106,.06)}
+.lockbox b{color:var(--gold)}
+.buy{margin:10px 0 64px;border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--panel)}
+.prices{display:grid;gap:12px;margin:18px 0}@media(min-width:760px){.prices{grid-template-columns:repeat(3,1fr)}}
+.price{border:1px solid var(--line);border-radius:16px;padding:18px}.price b{font-size:1.7rem;color:var(--gold)}
+.buygrid{display:grid;gap:22px}@media(min-width:820px){.buygrid{grid-template-columns:1fr 260px}}
+.qr{width:100%;max-width:260px;border-radius:16px;background:#fff}
+.btn{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:999px;background:var(--gold);color:#061014;font-weight:700;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="https://yvonnewangyy.github.io/teaching/">Ivyonne Wang</a>
+<div class="toggle" role="group" aria-label="Language">
+<button id="btn-zh" aria-pressed="false">中文</button><button id="btn-en" aria-pressed="true">EN</button>
+</div></div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow" data-en="Physics Bowl · Question-Type Guide" data-zh="Physics Bowl · 分类题型整理">Physics Bowl · Question-Type Guide</div>
+<h1 data-en="Recognise the type. Run the routine." data-zh="先认题型，再走套路。">Recognise the type. Run the routine.</h1>
+<p class="lead" data-en="Every Physics Bowl question belongs to a family. This guide sorts them by topic and type: what is tested, the wording signals that give the type away, a 60-second solution routine, and the traps built into the options. All 20 types are free to read."
+data-zh="物理碗每道题都属于一个题型家族。本页按主题与题型分类：考查点、题干识别信号、60 秒解题套路、选项陷阱。全部 20 类免费公开。">Every Physics Bowl question belongs to a family. This guide sorts them by topic and type: what is tested, the wording signals that give the type away, a 60-second solution routine, and the traps built into the options. All 20 types are free to read.</p>
+<div class="stats">
+<span class="stat"><b id="stat-total"></b> <span data-en="question types" data-zh="个题型">question types</span></span>
+<span class="stat"><b>40</b> <span data-en="questions · 45 min · ≈67 s each" data-zh="题 · 45 分钟 · 约 67 秒/题">questions · 45 min · ≈67 s each</span></span>
+<span class="stat"><b>D1</b> Q1–40 · <b>D2</b> Q11–50</span>
+<span class="stat"><b>g = 10</b> m/s²</span>
+</div>
+</section>
+
+<section class="controls" aria-label="Filters">
+<input id="search" type="search" placeholder="Search types, signals, chapters… 搜索题型/关键词/章节">
+<div class="chips" id="topic-chips"></div>
+<div class="chips" id="diff-chips"></div>
+</section>
+
+<section class="grid" id="grid"></section>
+<p class="small hidden" id="empty" data-en="No types match. Clear the search or filters." data-zh="没有匹配的题型，清空搜索或筛选试试。">No types match. Clear the search or filters.</p>
+
+<p class="small" style="padding-bottom:28px"><a href="physics-bowl.html" data-en="← Physics Bowl courseware (Chapters 0-2 free download)" data-zh="← 物理碗课件（第 0–2 章免费下载）">← Physics Bowl courseware (Chapters 0-2 free download)</a></p>
+</main>
+
+<footer><div class="wrap">
+<span data-en="© Ivyonne Wang · Physics Bowl is a programme of the American Association of Physics Teachers (AAPT); this guide is not affiliated with or endorsed by AAPT. Past-paper references are cited by year, Division and question number only."
+data-zh="© Ivyonne Wang · Physics Bowl 为美国物理教师协会（AAPT）项目；本页与 AAPT 无隶属或背书关系。真题仅以年份、Division 与题号索引引用。">© Ivyonne Wang · Physics Bowl is a programme of the American Association of Physics Teachers (AAPT); this guide is not affiliated with or endorsed by AAPT. Past-paper references are cited by year, Division and question number only.</span>
+</div></footer>
+
+<script>
+/* All types are free and public. */
+const UNLOCK_ALL = true;
+const previewAll = true;
+const CATS = [{"id": "estimation", "topic": "Mechanics & Measurement", "chapter": "Ch. 1", "diff": "D1", "title": "Units, Dimensions & Order-of-Magnitude Estimation", "zh": "单位、量纲与数量级估算", "points": "Dimensional analysis, SI prefixes, significant figures, Fermi estimation.", "signals": "“approximately”, “order of magnitude”, unfamiliar unit, “closest to”.", "routine": ["Convert everything to SI first.", "Check dimensions of each option; eliminate mismatched units.", "Round to one significant figure and estimate powers of ten.", "Pick the option nearest your estimate, not the prettiest number."], "pitfalls": "Forgetting squared/cubed unit conversions (cm², L, km/h); over-precise arithmetic.", "dist": "Mostly D1 Q1–10 and shared early questions; a D2 variant hides the estimate inside another topic.", "past": "No verified past-paper index yet — courseware drills are original.", "free": true}, {"id": "graphs", "topic": "Kinematics", "chapter": "Ch. 2", "diff": "D1", "title": "Kinematics Graphs: x–t, v–t, a–t", "zh": "运动学图像题", "points": "Slope = rate, area = accumulation; sign conventions for velocity and acceleration.", "signals": "Graph with axes labelled x, v or a against t; “area under”, “slope at”.", "routine": ["Name the axes before reading numbers.", "Slope of x–t is v; slope of v–t is a.", "Area under v–t is displacement; area under a–t is Δv.", "Check sign changes where the graph crosses the axis."], "pitfalls": "Reading height instead of slope; confusing distance travelled with displacement when v changes sign.", "dist": "Core shared-question type for both divisions; D2 adds curved graphs and calculus-free tangent estimates.", "past": "No verified past-paper index yet — courseware drills are original.", "free": true}, {"id": "projectile", "topic": "Kinematics", "chapter": "Ch. 2", "diff": "Shared", "title": "Projectile Motion & Complementary Angles", "zh": "抛体运动", "points": "Independent horizontal/vertical motion, range formula, launch-angle symmetry, g = 10 m/s².", "signals": "“launched at an angle”, “same range”, “maximum height”, “time of flight”.", "routine": ["Split velocity into v₀cosθ and v₀sinθ.", "Vertical motion sets the flight time.", "Horizontal motion is uniform: range = vₓ·t.", "For equal range, complementary angles θ and 90°−θ pair up."], "pitfalls": "Using total speed in the vertical equations; forgetting g = 10 in Physics Bowl.", "dist": "Shared Q11–40 staple; D2 versions add a cliff, moving target or air-resistance reasoning.", "past": "2025 Division 1 & 2 (shared), Q23 — verified against the official AAPT paper; worked in Courseware Ch. 2, Example 6.", "free": true}, {"id": "relative", "topic": "Kinematics", "chapter": "Ch. 2", "diff": "Shared", "title": "Vectors & Relative Motion", "zh": "矢量与相对运动", "points": "Vector addition/subtraction, reference frames, river-crossing and rain problems.", "signals": "“relative to”, “as seen by”, “wind blowing”, “swims across”.", "routine": ["Write every velocity as object/frame, e.g. v(boat/water).", "Chain frames: v(A/C) = v(A/B) + v(B/C).", "Draw the vector triangle before using components.", "Decide whether the question wants heading or resultant track."], "pitfalls": "Adding speeds as scalars; reversing the frame order in subtraction.", "dist": "Shared questions; D2 adds 2-D components and minimum-time vs shortest-path variants.", "past": "No verified past-paper index yet — courseware drills are original.", "free": true}, {"id": "newton", "topic": "Dynamics", "chapter": "Ch. 3", "diff": "Shared", "title": "Newton's Laws, Friction & Inclines", "zh": "牛顿定律、摩擦与斜面", "points": "Free-body diagrams, normal force on inclines, static vs kinetic friction, connected bodies.", "signals": "“rough surface”, “just begins to slip”, “incline”, “connected by a string”.", "routine": ["Draw the free-body diagram; choose axes along the surface.", "Resolve weight into mg sinθ and mg cosθ.", "Friction direction opposes relative slip, not motion itself.", "For connected bodies, write one equation per body plus the constraint."], "pitfalls": "Assuming N = mg on an incline; using μₛ after motion starts.", "dist": "Shared core; D2 adds two-body systems, pulleys with mass reasoning and pseudo-force shortcuts.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "circular", "topic": "Dynamics", "chapter": "Ch. 3", "diff": "Shared", "title": "Circular Motion & Banked Curves", "zh": "圆周运动", "points": "Centripetal acceleration v²/r, tension/normal as centripetal provider, conical pendulum.", "signals": "“moving in a circle”, “banked”, “string breaks”, “minimum speed at the top”.", "routine": ["Find the centre; net force toward it equals mv²/r.", "List real forces only — centripetal is a role, not a new force.", "At the top of a loop, gravity and normal both point inward.", "For banked curves, resolve N horizontally and vertically."], "pitfalls": "Adding a separate “centripetal force” to the diagram; using diameter instead of radius.", "dist": "Shared; D2 combines circular motion with energy or gravitation.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "energy", "topic": "Energy & Momentum", "chapter": "Ch. 4", "diff": "Shared", "title": "Work, Power & Energy Conservation", "zh": "功、功率与能量守恒", "points": "Work–energy theorem, gravitational/elastic potential, power = Fv, non-conservative work.", "signals": "“slides down”, “spring compressed”, “rate at which”, “rough track”.", "routine": ["Choose the system and two states.", "Write K₁ + U₁ + W(non-cons) = K₂ + U₂.", "Power questions: P = W/t or P = Fv at constant speed.", "Check whether height is measured from a consistent zero."], "pitfalls": "Double-counting gravity as both work and potential change; sign errors for friction work.", "dist": "Very frequent shared type; D2 adds variable force (area under F–x) and efficiency chains.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "momentum", "topic": "Energy & Momentum", "chapter": "Ch. 4", "diff": "Shared", "title": "Impulse, Momentum & Collisions", "zh": "冲量、动量与碰撞", "points": "Impulse–momentum theorem, elastic/inelastic collisions, centre of mass, explosions.", "signals": "“collides and sticks”, “explodes into”, “average force during impact”.", "routine": ["Check external impulse: if negligible, momentum is conserved.", "Use signs for direction before substituting numbers.", "Elastic collision: conserve both momentum and kinetic energy.", "Impulse from a graph is the area under F–t."], "pitfalls": "Conserving kinetic energy in a sticking collision; forgetting the second fragment's direction.", "dist": "Shared staple; D2 adds 2-D collisions and restitution reasoning.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "rotation", "topic": "Rotation & Gravitation", "chapter": "Ch. 5", "diff": "D2", "title": "Torque, Rolling & Angular Momentum", "zh": "转动、滚动与角动量", "points": "Torque τ = rF sinθ, rotational inertia, rolling without slipping, angular momentum conservation.", "signals": "“rolls without slipping”, “moment of inertia”, “spinning skater”, “torque about”.", "routine": ["Pick the pivot; only perpendicular force components make torque.", "Rolling: v = ωR and a = αR link linear and angular.", "Energy of rolling = translational + rotational.", "No external torque ⇒ angular momentum conserved."], "pitfalls": "Using diameter in I formulas; forgetting rotational KE for rolling objects.", "dist": "Leans D2; D1 sees qualitative torque balance and simple rolling.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "gravity", "topic": "Rotation & Gravitation", "chapter": "Ch. 5", "diff": "Shared", "title": "Gravitation & Satellites", "zh": "万有引力与卫星", "points": "Newton's law of gravitation, orbital speed/period, escape velocity, Kepler scaling.", "signals": "“orbit”, “satellite”, “surface gravity on planet X”, “escape”.", "routine": ["Set gravity = centripetal force for circular orbits.", "Use ratios: g ∝ M/R², T² ∝ r³.", "Orbital speed falls as 1/√r; period grows as r^(3/2).", "Escape speed is √2 times circular-orbit speed at that radius."], "pitfalls": "Using altitude instead of orbital radius from the centre; mixing g at surface with g in orbit.", "dist": "Shared; D2 adds binary stars, energy of orbits and apparent weightlessness.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "shm", "topic": "Waves & Optics", "chapter": "Ch. 6", "diff": "Shared", "title": "Simple Harmonic Motion & Pendulums", "zh": "简谐运动与单摆", "points": "Period formulas, phase, energy exchange in SHM, physical pendulum awareness.", "signals": "“oscillates”, “amplitude”, “period when mass is doubled”, “maximum speed”.", "routine": ["Identify what provides the restoring force.", "T = 2π√(m/k) for springs; T = 2π√(L/g) for pendulums.", "Speed is max at equilibrium, acceleration max at extremes.", "Energy scales with amplitude squared."], "pitfalls": "Thinking pendulum period depends on mass or amplitude (small angles); unit slips with frequency vs period.", "dist": "Shared; D2 adds combined springs, vertical SHM and phase-difference questions.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "waves", "topic": "Waves & Optics", "chapter": "Ch. 6", "diff": "Shared", "title": "Waves, Standing Waves & Doppler", "zh": "波、驻波与多普勒", "points": "v = fλ, superposition, harmonics on strings/pipes, beats, Doppler shift.", "signals": "“standing wave”, “fundamental”, “beats”, “approaching siren”, “node”.", "routine": ["Sketch the mode; count half-wavelengths that fit.", "Open pipe: all harmonics; closed pipe: odd only.", "Doppler: approaching source raises observed frequency.", "Beats: f(beat) = |f₁ − f₂|."], "pitfalls": "Confusing wave speed with particle speed; wrong harmonic numbering for closed pipes.", "dist": "Shared; D2 adds intensity ∝ amplitude² and two-source interference geometry.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "optics", "topic": "Waves & Optics", "chapter": "Ch. 7", "diff": "Shared", "title": "Optics: Lenses, Refraction & Interference", "zh": "光学：透镜、折射与干涉", "points": "Snell's law, total internal reflection, thin-lens equation, double-slit spacing, polarisation.", "signals": "“refractive index”, “critical angle”, “image formed”, “fringe spacing”.", "routine": ["Draw the ray path; angles are from the normal.", "Thin lens: 1/f = 1/dₒ + 1/dᵢ, watch sign conventions.", "Double slit: Δy = λL/d.", "TIR only going from higher to lower index."], "pitfalls": "Measuring angles from the surface; virtual image sign errors; using wavelength in medium incorrectly.", "dist": "Shared; D2 adds thin-film and resolution-style reasoning.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "thermo", "topic": "Thermal", "chapter": "Ch. 8", "diff": "D2", "title": "Ideal Gas, First Law & Heat Engines", "zh": "理想气体与热力学", "points": "PV = nRT, internal energy, P–V diagram work, Carnot efficiency, blackbody laws.", "signals": "“isothermal”, “adiabatic”, “cycle”, “efficiency”, “rms speed”.", "routine": ["Name the process first; it fixes which variable is constant.", "Work = area under the P–V curve, sign by direction.", "First law: ΔU = Q + W (state your sign convention).", "Carnot limit uses kelvin temperatures only."], "pitfalls": "Using Celsius in gas law or Carnot formula; sign convention mix-ups.", "dist": "Leans D2 for cycles/adiabatic; D1 sees gas-law ratios and heat transfer basics.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "electrostatics", "topic": "Electricity & Magnetism", "chapter": "Ch. 9", "diff": "Shared", "title": "Electrostatics, Potential & Capacitors", "zh": "静电、电势与电容", "points": "Coulomb's law, field superposition, Gauss's law, potential as scalar, capacitor energy.", "signals": "“field at the midpoint”, “equipotential”, “dielectric inserted”, “flux”.", "routine": ["Field is a vector: draw arrows before adding.", "Potential is a scalar: add with signs, no components.", "Inside a conductor in equilibrium, E = 0.", "Capacitor: decide whether Q or V is held fixed when geometry changes."], "pitfalls": "Confusing E = 0 with V = 0; forgetting dielectric changes C, not always Q.", "dist": "Shared core; D2 adds Gauss-law symmetry and isolated-vs-connected capacitor traps.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "circuits", "topic": "Electricity & Magnetism", "chapter": "Ch. 9", "diff": "Shared", "title": "DC Circuits & RC Transients", "zh": "直流电路与 RC 电路", "points": "Series/parallel reduction, Kirchhoff rules, internal resistance, RC time constant, meters.", "signals": "“equivalent resistance”, “ammeter/voltmeter”, “charging capacitor”, “brightness”.", "routine": ["Redraw the circuit; label nodes at the same potential.", "Parallel: same V; series: same I.", "Bulb brightness follows power dissipated.", "RC: τ = RC; capacitor acts as open circuit when fully charged."], "pitfalls": "Short-circuit blindness (wire across a resistor); treating a charged capacitor as a resistor.", "dist": "Shared staple; D2 adds multi-loop Kirchhoff and RC energy questions.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "magnetism", "topic": "Electricity & Magnetism", "chapter": "Ch. 10", "diff": "D2", "title": "Magnetism, Induction & AC", "zh": "磁场、电磁感应与交流电", "points": "Lorentz force, field of wires, Faraday/Lenz, motional emf, transformers, RLC resonance.", "signals": "“charged particle enters field”, “induced emf”, “Lenz”, “transformer”, “resonance”.", "routine": ["Use right-hand rule for direction before magnitude.", "Circular path radius r = mv/(qB).", "Induced emf = rate of change of flux; Lenz gives direction.", "Ideal transformer: power in = power out."], "pitfalls": "Forgetting charge sign flips curvature; using flux instead of change of flux.", "dist": "Leans D2; D1 sees qualitative direction and simple emf questions.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "fluids", "topic": "Fluids & Astronomy", "chapter": "Ch. 11", "diff": "Shared", "title": "Buoyancy, Pressure & Bernoulli", "zh": "浮力、压强与伯努利", "points": "Hydrostatic pressure, Archimedes' principle, continuity, Bernoulli equation.", "signals": "“floats with fraction submerged”, “pressure at depth”, “narrower pipe”.", "routine": ["Floating fraction submerged = density ratio.", "Pressure increases with depth: P = P₀ + ρgh.", "Continuity: A₁v₁ = A₂v₂.", "Bernoulli: faster flow, lower pressure (same streamline)."], "pitfalls": "Using weight instead of displaced fluid weight; applying Bernoulli across streamlines carelessly.", "dist": "Shared; D2 combines continuity with Bernoulli quantitatively.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "astro", "topic": "Fluids & Astronomy", "chapter": "Ch. 11", "diff": "D1", "title": "Astronomy & Estimation in the Sky", "zh": "天文常识与估算", "points": "Moon phases, eclipses, parallax, light-travel time, stellar colour/temperature, scale of the universe.", "signals": "“phase of the Moon”, “eclipse”, “parallax”, “light-years”, “which star is hotter”.", "routine": ["Draw Sun–Earth–Moon geometry; phase depends on viewing angle.", "Full moon rises near sunset; new moon near sunrise.", "Parallax distance grows as angle shrinks.", "Bluer star = hotter surface (Wien's law)."], "pitfalls": "Reversing waxing/waning direction; confusing lunar and solar eclipse geometry.", "dist": "Often D1/shared general-knowledge slots; D2 adds quantitative parallax and magnitude reasoning.", "past": "Index to be added after verification against official papers.", "free": false}, {"id": "modern", "topic": "Modern Physics", "chapter": "Ch. 12", "diff": "D2", "title": "Modern Physics: Photons, Atoms, Nuclei, Relativity", "zh": "近代物理", "points": "Photoelectric effect, Bohr model, de Broglie wavelength, half-life, binding energy, time dilation.", "signals": "“threshold frequency”, “work function”, “half-life”, “0.8c”, “mass defect”.", "routine": ["Photon energy E = hf; K(max) = hf − φ.", "Bohr transitions: photon energy = level difference.", "Half-life: count halvings, don't linearise.", "Relativity: γ grows fast only near c; check which clock is moving."], "pitfalls": "Thinking brighter light raises photoelectron energy; using classical velocity addition near c.", "dist": "Leans D2; D1 sees qualitative photoelectric and half-life questions.", "past": "Index to be added after verification against official papers.", "free": false}];
+const grid = document.getElementById('grid');
+let topicFilter = 'All', diffFilter = 'All', query = '', lang = 'en';
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function card(c){
+  const unlocked = c.free || UNLOCK_ALL || previewAll;
+  const detail = `
+    <details open>
+      <summary>${lang==='zh'?'展开套路':'Show the routine'}</summary>
+      <h3>${lang==='zh'?'识别信号':'Recognition signals'}</h3><p class="points">${esc(c.signals)}</p>
+      <h3>${lang==='zh'?'解题套路':'Solution routine'}</h3><ol>${c.routine.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
+      <h3>${lang==='zh'?'易错点':'Common traps'}</h3><p class="points">${esc(c.pitfalls)}</p>
+      <h3>${lang==='zh'?'难度与 D1/D2 分布':'Difficulty & D1/D2 spread'}</h3><p class="points">${esc(c.dist)}</p>
+      <h3>${lang==='zh'?'真题索引':'Past-paper index'}</h3><p class="points">${esc(c.past)}</p>
+    </details>`;
+  return `<article class="card ${unlocked?'':'locked'}" data-topic="${esc(c.topic)}" data-diff="${esc(c.diff)}">
+    <div class="meta"><span class="tag">${esc(c.chapter)}</span><span class="tag">${esc(c.topic)}</span>
+    <span class="tag">${esc(c.diff)}</span>
+    <span class="tag free">${lang==='zh'?'免费':'Free'}</span></div>
+    <h2>${esc(c.title)}</h2><div class="zh">${esc(c.zh)}</div>
+    <p class="points">${esc(c.points)}</p>${detail}</article>`;
+}
+function render(){
+  const list = CATS.filter(c =>
+    (topicFilter==='All'||c.topic===topicFilter) &&
+    (diffFilter==='All'||c.diff===diffFilter) &&
+    (!query || JSON.stringify(c).toLowerCase().includes(query)));
+  grid.innerHTML = list.map(card).join('');
+  document.getElementById('empty').classList.toggle('hidden', list.length>0);
+}
+function chips(el, values, get, set){
+  el.innerHTML = values.map(v=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${get()===v}">${esc(v)}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{set(b.dataset.v);render();refreshChips();});
+}
+function refreshChips(){
+  chips(document.getElementById('topic-chips'), ['All',...new Set(CATS.map(c=>c.topic))], ()=>topicFilter, v=>topicFilter=v);
+  chips(document.getElementById('diff-chips'), ['All','D1','Shared','D2'], ()=>diffFilter, v=>diffFilter=v);
+}
+document.getElementById('search').addEventListener('input', e=>{query=e.target.value.trim().toLowerCase();render();});
+function setLang(l){
+  lang=l;
+  document.documentElement.lang = l==='zh'?'zh-CN':'en';
+  document.getElementById('btn-zh').setAttribute('aria-pressed', l==='zh');
+  document.getElementById('btn-en').setAttribute('aria-pressed', l==='en');
+  document.querySelectorAll('[data-en]').forEach(el=>{el.textContent = el.dataset[l];});
+  render();
+}
+document.getElementById('btn-zh').onclick=()=>setLang('zh');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+document.getElementById('stat-total').textContent = CATS.length;
+refreshChips();
+setLang(new URLSearchParams(location.search).get('lang')==='zh' ? 'zh' : 'en');
+</script>
+</body>
+</html>
