@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMMC 综合评价类模型 · 横版课件</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0c2a34;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#22303a;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:#f8f4ec;box-shadow:0 20px 70px #0008}
+.slide{position:absolute;inset:0;padding:52px 72px 72px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.kicker{color:#b07d2b;font-weight:700;letter-spacing:.12em;font-size:19px}
+h1,h2{font-family:"Songti SC","SimSun",serif;margin:10px 0 14px;line-height:1.2}
+h1{font-size:76px}h2{font-size:47px}.sub{font-size:25px;color:#68737a;margin-bottom:24px}
+p,li{font-size:27px;line-height:1.55}ul{margin:8px 0;padding-left:30px}li{margin:12px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#e7efec;border:1px solid #b9cdc7;border-radius:16px;padding:24px}.gold{background:#f4e8cf;border-color:#dec28d}
+.card b{font-size:27px}.card p{font-size:24px;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:24px;background:#fffdf8}th,td{border:1px solid #cfc6b4;padding:13px 16px;text-align:left}th{background:#dce9e5}
+.big{font-size:34px}.formula{font-size:31px;background:#fffdf8;border-left:6px solid #d9a441;padding:18px 24px;margin:18px 0;line-height:1.6}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}.frac span:first-child{border-bottom:2px solid currentColor;padding:0 8px}.frac span:last-child{padding:0 8px}
+.tag{display:inline-block;background:#174b5c;color:#f8f4ec;border-radius:999px;padding:7px 16px;font-size:20px;margin-right:10px}
+button{font:inherit;cursor:pointer;border:1px solid #174b5c;background:#174b5c;color:white;border-radius:10px;padding:10px 18px;font-size:21px}
+button.ghost{background:transparent;color:#174b5c}
+#bar{position:absolute;left:0;bottom:0;height:7px;background:#d9a441;z-index:5;transition:width .25s}
+#hud{position:absolute;right:26px;bottom:18px;z-index:6;display:flex;gap:10px;align-items:center;font-size:19px;color:#68737a}
+#hud button{padding:6px 13px;font-size:18px}
+#toc{position:absolute;inset:44px;background:#fffdf8;z-index:10;border-radius:20px;padding:38px 48px;display:none;box-shadow:0 20px 60px #0006;overflow:auto}
+#toc.on{display:block}#toc h2{font-size:38px}#toc button{display:block;width:100%;text-align:left;background:none;color:#22303a;border:none;border-bottom:1px solid #e2dac9;border-radius:0;padding:11px 6px;font-size:23px}
+.cover{background:#0c2a34;color:#f8f4ec}.cover .sub{color:#cfe0dc}.cover h1{margin-top:70px}.rule{width:420px;height:5px;background:#d9a441;margin:28px 0}
+.pills{display:flex;gap:16px;margin-top:34px}.pill{border:1px solid #d9a441;border-radius:14px;padding:18px 28px;font-size:27px;font-weight:700;background:#123b49}
+input[type=range]{width:100%;accent-color:#174b5c;height:34px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 90px;gap:14px;align-items:center;font-size:24px;margin:14px 0}
+.track{height:30px;background:#e5ddcb;border-radius:8px;overflow:hidden}.fill{height:100%;background:#2d7a78;transition:width .2s}
+.warn{color:#b42318!important;font-weight:800}.ok{color:#237a57;font-weight:800}
+.ans{display:none;font-size:22px;padding:14px 20px;background:#e7efec;border-radius:14px;line-height:1.55;margin-top:16px}.ans.on{display:block}
+.scenario{cursor:pointer}.scenario.sel td{background:#f4e8cf;font-weight:700}
+code{font-family:ui-monospace,Menlo,monospace;font-size:22px}pre{background:#123b49;color:#eaf3f0;border-radius:16px;padding:24px;font-size:23px;line-height:1.55;overflow:hidden}
+.small{font-size:21px;color:#68737a}.center{text-align:center}
+.dense table{font-size:21px}.dense th,.dense td{padding:9px 12px}.dense p,.dense li{font-size:24px}.dense .formula{font-size:26px;padding:14px 20px}
+pre.small-code{font-size:20px;padding:18px 22px}.seg button{margin-right:10px}.seg button.off{background:transparent;color:#174b5c}
+</style></head><body>
+<div id="stage">
+<section class="slide cover"><div class="kicker">IMMC · 模型类别课件 · 综合评价</div><h1>综合评价类模型</h1><div class="rule"></div><p class="sub">多个指标、多个方案，怎么排出一个站得住的顺序？</p><div class="pills"><div class="pill">AHP</div><div class="pill">熵值法</div><div class="pill">主成分</div><div class="pill">TOPSIS</div><div class="pill">模糊评价</div></div><p style="margin-top:42px">← → / 空格翻页 · 点击空白处翻页 · 目录可跳转<br>前三种来自本课程 HiMCM-Algorithm 体系；TOPSIS 与模糊评价为补充。</p></section>
+
+<section class="slide"><div class="kicker">总览</div><h2>这册在模型地图里的位置</h2><table><tr><th>类别</th><th>题目在问</th><th>典型产出</th></tr><tr><td><b>综合评价</b></td><td>哪个方案更好？怎么排序？</td><td>权重、综合得分、排名</td></tr><tr><td>预测</td><td>未来会是多少？</td><td>预测值、区间、误差</td></tr><tr><td>模拟</td><td>系统随时间怎么演化？</td><td>轨迹、分布、情景对比</td></tr><tr><td>优化</td><td>约束下怎样最好？</td><td>最优方案、目标值</td></tr></table><ul><li>关键词：最佳、适合、排名、评级、选址、配置优先级。</li><li>常是整道题的一环：先评价排序，再优化配置。</li></ul></section>
+
+<section class="slide"><div class="kicker">基础</div><h2>什么是综合评价</h2><p class="sub">Comprehensive Evaluation：多指标 → 一个可辩护的结论。</p><div class="cols3"><div class="card"><b>指标体系</b><p>评什么？方向、单位、数据来源。</p></div><div class="card"><b>权重</b><p>各指标占多重？来源必须能检查。</p></div><div class="card"><b>合成规则</b><p>怎么合成一个分、一个排名？</p></div></div><ul><li>硬约束先筛选：超预算、不合规的方案不进入评分。</li><li>结论带条件：权重变了，排名在什么范围内不变？</li></ul></section>
+
+<section class="slide"><div class="kicker">基础</div><h2>指标体系怎么建</h2><ul><li><b>方向先定：</b>效益型越大越好，成本型越小越好，适中型接近目标最好。</li><li><b>可计算：</b>每个指标有数据来源、单位和口径；定性指标先量化。</li><li><b>不重复记分：</b>高度相关的指标等于同一件事算两遍。</li><li><b>层次清楚：</b>一级维度 3–6 个，每维挂 2–4 个可测指标。</li></ul><div class="formula">课堂检查：谁在乎它？数据从哪来？方向是什么？答不上来的先删。</div></section>
+
+
+<section class="slide dense"><div class="kicker">基础 · 细节</div><h2>指标体系：定性指标与相关性检查</h2>
+<div class="cols"><div><p><b>定性指标先量化，再进模型</b></p><ul>
+<li>专家打分：写清量表锚点，如 1=明显不足、5=明显占优。</li>
+<li>等级映射：优秀/良好/一般/较差 → 隶属度或分值，映射表进附录。</li>
+<li>代理指标：用可测变量代替抽象概念，并说明为什么能代表。</li></ul></div>
+<div><p><b>相关性检查</b></p><ul>
+<li>|r| &gt; 0.9：两指标几乎重复，合并、删一或转 PCA。</li>
+<li>同一效益在两个指标里出现 = 重复记分，权重被偷偷放大。</li>
+<li>删指标也要留痕：论文里写删了什么、为什么。</li></ul></div></div>
+<div class="formula">检查顺序：方向 → 单位/口径 → 数据来源 → 相关性 → 是否可被方案改变。</div></section>
+<section class="slide"><div class="kicker">基础</div><h2>标准化：先把量纲去掉</h2><div class="formula">效益型：z<sub>ij</sub> = <span class="frac"><span>x<sub>ij</sub> − min x<sub>ij</sub></span><span>max x<sub>ij</sub> − min x<sub>ij</sub></span></span>，最好为 1，最差为 0。</div><div class="formula">成本型：z<sub>ij</sub> = <span class="frac"><span>max x<sub>ij</sub> − x<sub>ij</sub></span><span>max x<sub>ij</sub> − min x<sub>ij</sub></span></span>，先翻转方向再合成。</div><ul><li>向量归一化：TOPSIS 常用；z-score：主成分常用。</li><li class="warn">极差标准化怕极端值：一个离群方案会压扁其他方案。</li></ul></section>
+
+
+<section class="slide dense"><div class="kicker">基础 · 细节</div><h2>三种标准化怎么选</h2>
+<table><tr><th>方法</th><th>公式要点</th><th>结果范围</th><th>常用场景</th><th>注意</th></tr>
+<tr><td>极差标准化</td><td>(x−min)/(max−min)</td><td>[0,1]</td><td>熵值法、加权评分</td><td>怕极端值；增删方案全变</td></tr>
+<tr><td>向量归一化</td><td>x/√Σx²</td><td>(0,1)</td><td>TOPSIS</td><td>不翻转成本型，靠理想解处理</td></tr>
+<tr><td>z-score</td><td>(x−x̄)/s</td><td>可正可负</td><td>PCA、聚类</td><td>0 是平均，不是及格线</td></tr>
+<tr><td>适中型</td><td>1−|x−x₀|/max|x−x₀|</td><td>[0,1]</td><td>温度、pH、配比</td><td>x₀ 目标值要有依据</td></tr></table>
+<p>极小型（成本型）先翻转方向再合成；倒数法 1/x 会改变间距，非必要不用。</p></section>
+
+<section class="slide dense"><div class="kicker">互动 ⑤ · 标准化切换</div><h2>同一列数据，四种标准化长什么样</h2>
+<p>指标值 A=85、B=78、C=90、D=82（效益型）。点按钮切换，看数值与间距怎么变。</p>
+<div class="seg" id="stdSeg">
+<button data-std="range">极差</button><button data-std="vector" class="off">向量归一化</button><button data-std="z" class="off">z-score</button><button data-std="cost" class="off">若它是成本型（极差翻转）</button></div>
+<div id="stdBars" style="margin-top:22px"></div><p id="stdNote" class="big"></p>
+<p class="small">排序不变 ≠ 间距不变：标准化方式会改变综合分的差距，甚至改变总排名。</p></section>
+<section class="slide"><div class="kicker">基础</div><h2>权重从哪来</h2><table><tr><th>类型</th><th>代表方法</th><th>权重含义</th><th>风险</th></tr><tr><td>主观赋权</td><td>AHP、专家打分</td><td>决策者认为多重要</td><td>随意、难复现</td></tr><tr><td>客观赋权</td><td>熵值法、CRITIC</td><td>数据区分度多大</td><td>区分度 ≠ 重要性</td></tr><tr><td>降维合成</td><td>主成分分析</td><td>方差贡献多大</td><td>方向难解释</td></tr><tr><td>组合赋权</td><td>AHP × 熵值法</td><td>兼顾偏好与数据</td><td>合成规则要交代</td></tr></table><p>最有说服力的写法：主观权重给方向，客观权重做对照。</p></section>
+
+<section class="slide"><div class="kicker">总览</div><h2>五种方法一览</h2><table><tr><th>方法</th><th>一句话</th><th>最适合</th></tr><tr><td>AHP 层次分析法</td><td>两两比较定权重</td><td>指标分层、需体现偏好</td></tr><tr><td>熵值法</td><td>区分度越大权重越大</td><td>多方案多指标、有数据</td></tr><tr><td>主成分 PCA</td><td>相关指标压成少数成分</td><td>指标多且彼此相关</td></tr><tr><td>TOPSIS（补充）</td><td>离理想最近、离负理想最远</td><td>方案排序、贴近度</td></tr><tr><td>模糊评价（补充）</td><td>隶属度处理「较好/一般」</td><td>定性评级、专家评价</td></tr></table></section>
+
+<section class="slide"><div class="kicker">方法一 · AHP</div><h2>Step 1 构建层次评价模型</h2><p class="sub">Analytic Hierarchy Process：先分层，再两两比较，最后合成权重。</p>
+<svg viewBox="0 0 1136 330" width="100%" height="330"><g font-size="26" text-anchor="middle"><rect x="438" y="10" width="260" height="70" rx="14" fill="#f4e8cf" stroke="#b07d2b"/><text x="568" y="55">选择研学城市</text>
+<g fill="#e7efec" stroke="#2d7a78"><rect x="70" y="140" width="210" height="70" rx="14"/><rect x="340" y="140" width="210" height="70" rx="14"/><rect x="610" y="140" width="210" height="70" rx="14"/><rect x="880" y="140" width="210" height="70" rx="14"/></g><text x="175" y="185">教学质量</text><text x="445" y="185">费用</text><text x="715" y="185">交通</text><text x="985" y="185">安全</text>
+<g stroke="#9db8b2"><path d="M568 80 L175 140M568 80 L445 140M568 80 L715 140M568 80 L985 140"/></g>
+<g fill="#fffdf8" stroke="#cfc6b4"><rect x="250" y="260" width="210" height="60" rx="14"/><rect x="500" y="260" width="210" height="60" rx="14"/><rect x="750" y="260" width="210" height="60" rx="14"/></g><text x="355" y="300">城市 A</text><text x="605" y="300">城市 B</text><text x="855" y="300">城市 C</text></g></svg>
+<p>适用：指标有层次、定性定量混合、需要体现决策者偏好。</p></section>
+
+<section class="slide"><div class="kicker">方法一 · AHP</div><h2>Step 2 构造判断矩阵</h2><p class="sub">不问「权重是多少」，只问「两个比，哪个更重要、重要多少」。</p><div class="cols"><table><tr><th>标度</th><th>含义</th></tr><tr><td>1 / 3 / 5</td><td>同等 / 稍微 / 明显重要</td></tr><tr><td>7 / 9</td><td>强烈 / 极端重要</td></tr><tr><td>2,4,6,8</td><td>相邻判断的中间值</td></tr><tr><td>倒数</td><td>i 比 j 为 a，则 j 比 i 为 1/a</td></tr></table><div><div class="formula">A = (a<sub>ij</sub>)，a<sub>ji</sub> = 1/a<sub>ij</sub>，a<sub>ii</sub> = 1</div><p>正互反矩阵。每个层次都要各建一个判断矩阵，逐个检验一致性。</p></div></div></section>
+
+
+<section class="slide dense"><div class="kicker">方法一 · AHP · 细节</div><h2>判断矩阵构造细节：谁来判断、怎么汇总</h2>
+<div class="cols"><div><ul>
+<li><b>比较次数</b> = n(n−1)/2：4 个准则 6 次，6 个就要 15 次——层次别贪多。</li>
+<li><b>判断依据</b>写在矩阵旁：题目目标、利益相关方、数据证据。</li>
+<li>先排顺序再定标度：先分清谁 &gt; 谁，再问重要多少。</li></ul></div>
+<div><ul>
+<li><b>多人判断</b>：对每个 a<sub>ij</sub> 取几何平均，再算权重（保持互反性）。</li>
+<li>不要对权重直接算术平均后就不管一致性。</li>
+<li>分歧大的比较单独报：那是敏感性分析的入口。</li></ul></div></div>
+<div class="formula">汇总：a<sub>ij</sub> = (∏<sub>k</sub> a<sub>ij</sub><sup>(k)</sup>)<sup>1/K</sup>，K 为判断者人数。</div></section>
+<section class="slide"><div class="kicker">方法一 · AHP</div><h2>Step 3 层次单排序：求权重</h2><div class="formula">特征向量法：Aw = λ<sub>max</sub>w，归一化特征向量即权重。</div><div class="formula">方根法：w̄<sub>i</sub> = (∏<sub>j</sub> a<sub>ij</sub>)<sup>1/n</sup>，再归一化；和法：列标准化后按行求和。</div><ul><li>完全一致时 a<sub>ij</sub> = w<sub>i</sub>/w<sub>j</sub>，且 λ<sub>max</sub> = n。</li><li>判断越不一致，λ<sub>max</sub> 越大于 n——这就是一致性检验的抓手。</li></ul></section>
+
+
+<section class="slide dense"><div class="kicker">方法一 · AHP · 细节</div><h2>三种求权重方法对比（同一算例）</h2>
+<table><tr><th>方法</th><th>教学</th><th>费用</th><th>交通</th><th>安全</th><th>特点</th></tr>
+<tr><td>特征向量法</td><td>0.467</td><td>0.160</td><td>0.277</td><td>0.095</td><td>标准方法，λ<sub>max</sub> 一并得到</td></tr>
+<tr><td>方根法</td><td>0.467</td><td>0.160</td><td>0.278</td><td>0.095</td><td>行几何平均 (2.213, 0.760, 1.316, 0.452) 归一化</td></tr>
+<tr><td>和法</td><td>0.466</td><td>0.161</td><td>0.277</td><td>0.096</td><td>列标准化后行和 (1.863, 0.644, 1.109, 0.384) 归一化</td></tr></table>
+<p>三法最大差 0.001：一致性好时结果几乎相同。论文写明用哪种，另一种可作验算。</p>
+<p class="warn">三法差很多 = 判断矩阵不一致严重，先修矩阵，别挑对自己有利的算法。</p></section>
+<section class="slide"><div class="kicker">方法一 · AHP</div><h2>一致性检验：CR &lt; 0.1</h2><div class="formula">CI = <span class="frac"><span>λ<sub>max</sub> − n</span><span>n − 1</span></span>　，　CR = <span class="frac"><span>CI</span><span>RI</span></span></div><table><tr><th>n</th><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th>RI</th><td>0.58</td><td>0.90</td><td>1.12</td><td>1.24</td><td>1.32</td><td>1.41</td></tr></table><p><span class="ok">CR &lt; 0.1 可接受</span>；<span class="warn">CR ≥ 0.1 修正判断矩阵后重算。</span></p><p class="small">CR 通过只说明判断自洽，不说明判断正确。</p></section>
+
+
+<section class="slide dense"><div class="kicker">方法一 · AHP · 细节</div><h2>RI 表与 CR 不通过时怎么修</h2>
+<table><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><th>RI</th><td>0</td><td>0</td><td>0.58</td><td>0.90</td><td>1.12</td><td>1.24</td><td>1.32</td><td>1.41</td><td>1.45</td></tr></table>
+<ul><li>找矛盾三元组：a<sub>ij</sub>·a<sub>jk</sub> 与 a<sub>ik</sub> 差得最远的那组，先改它。</li>
+<li>每次只改一个判断、幅度别太大，改完重算 CR 并记录理由。</li>
+<li>n=1,2 时 RI=0：两个元素天然一致，不做检验。</li>
+<li class="warn">禁止为过 CR 机械调数：改判断 = 改立场，论文里要能解释。</li></ul></section>
+<section class="slide"><div class="kicker">方法一 · AHP · 算例</div><h2>算例：准则层判断矩阵</h2><p class="sub">选择研学城市（课堂虚构判断）</p><table><tr><th></th><th>教学质量</th><th>费用</th><th>交通</th><th>安全</th></tr><tr><th>教学质量</th><td>1</td><td>3</td><td>2</td><td>4</td></tr><tr><th>费用</th><td>1/3</td><td>1</td><td>1/2</td><td>2</td></tr><tr><th>交通</th><td>1/2</td><td>2</td><td>1</td><td>3</td></tr><tr><th>安全</th><td>1/4</td><td>1/2</td><td>1/3</td><td>1</td></tr></table><p>读法：教学质量比费用「稍微重要」（3），比安全介于稍微与明显之间（4）。先自查互反性！</p></section>
+
+
+<section class="slide dense"><div class="kicker">方法一 · AHP · 算例细节</div><h2>算例中间步骤：Aw 与 λ<sub>max</sub></h2>
+<p>w = (0.467, 0.160, 0.277, 0.095)，逐行验算 (Aw)<sub>i</sub>/w<sub>i</sub>：</p>
+<table><tr><th>行</th><th>(Aw)<sub>i</sub> 计算</th><th>(Aw)<sub>i</sub></th><th>(Aw)<sub>i</sub>/w<sub>i</sub></th></tr>
+<tr><td>教学</td><td>1×0.467+3×0.160+2×0.277+4×0.095</td><td>1.883</td><td>4.031</td></tr>
+<tr><td>费用</td><td>⅓×0.467+1×0.160+½×0.277+2×0.095</td><td>0.645</td><td>4.031</td></tr>
+<tr><td>交通</td><td>½×0.467+2×0.160+1×0.277+3×0.095</td><td>1.116</td><td>4.031</td></tr>
+<tr><td>安全</td><td>¼×0.467+½×0.160+⅓×0.277+1×0.095</td><td>0.384</td><td>4.031</td></tr></table>
+<div class="formula">λ<sub>max</sub>=4.031 → CI=(4.031−4)/3=0.0103 → CR=0.0103/0.90=0.011 &lt; 0.1 ✓</div></section>
+<section class="slide"><div class="kicker">互动 ① · AHP 判断矩阵</div><h2>拖动滑杆，实时看权重与 CR</h2><div class="cols"><div id="ahpSliders"></div><div><div id="ahpBars"></div><p id="ahpStats" class="big"></p><p class="small">特征向量法（幂迭代）实时计算；预设为原算例。试着把「教学 vs 安全」拖到 1/9，看 CR 变红。</p><button class="ghost" onclick="resetAHP()">恢复原算例</button></div></div></section>
+
+<section class="slide"><div class="kicker">方法一 · AHP · 算例</div><h2>Step 4 层次总排序</h2><table><tr><th>方案</th><th>教学</th><th>费用*</th><th>交通</th><th>安全</th><th>总分</th></tr><tr><td>城市 A</td><td>0.90</td><td>0.60</td><td>0.70</td><td>0.95</td><td>0.801</td></tr><tr><td><b>城市 B</b></td><td>0.80</td><td>0.85</td><td>0.90</td><td>0.85</td><td><b>0.840</b></td></tr><tr><td>城市 C</td><td>0.95</td><td>0.50</td><td>0.60</td><td>0.90</td><td>0.776</td></tr></table><p>*费用为成本型，已翻转标准化。B 不是每项都最好，但权重最高的教学不差、费用和交通占优——综合最稳。</p></section>
+
+
+<section class="slide dense"><div class="kicker">方法一 · AHP · 算例细节</div><h2>总排序贡献分解：B 赢在哪</h2>
+<table><tr><th>方案</th><th>教学×0.467</th><th>费用×0.160</th><th>交通×0.277</th><th>安全×0.095</th><th>总分</th></tr>
+<tr><td>A</td><td>0.421</td><td>0.096</td><td>0.194</td><td>0.091</td><td>0.801</td></tr>
+<tr><td><b>B</b></td><td>0.374</td><td>0.136</td><td>0.249</td><td>0.081</td><td><b>0.840</b></td></tr>
+<tr><td>C</td><td>0.444</td><td>0.080</td><td>0.166</td><td>0.086</td><td>0.776</td></tr></table>
+<ul><li>C 教学贡献最高，但费用、交通两项被 B 拉开 0.139。</li>
+<li>贡献分解表直接进论文：评委一眼看出排名由哪几项决定。</li>
+<li>总排序一致性：各层 CI 加权合成后仍以 CR &lt; 0.1 为准。</li></ul></section>
+<section class="slide"><div class="kicker">方法一 · AHP</div><h2>优缺点与代码</h2><div class="cols"><div><p><b>优点：</b>结构清楚、能处理定性指标、判断可检验。</p><p><b>缺点：</b>主观性强；指标一多，比较次数按 n(n−1)/2 爆炸；增删方案可能排名反转。</p></div><pre>import numpy as np
+A = np.array([[1,3,2,4],
+ [1/3,1,1/2,2],[1/2,2,1,3],
+ [1/4,1/2,1/3,1]])
+val, vec = np.linalg.eig(A)
+i = np.argmax(val.real)
+w = np.abs(vec[:,i].real)
+w = w / w.sum()
+CR = ((val[i].real-4)/3)/0.90</pre></div></section>
+
+
+<section class="slide dense"><div class="kicker">方法一 · AHP · 细节</div><h2>AHP 常见错误与论文句式</h2>
+<div class="cols"><div><p><b>常见错误</b></p><ul>
+<li>判断矩阵不互反（a<sub>ji</sub> ≠ 1/a<sub>ij</sub>）</li>
+<li>只报权重不报 CR；或 CR 过了就宣称权重「正确」</li>
+<li>准则层与方案层混在一个矩阵里比较</li>
+<li>增删方案后不重算，排名反转没察觉</li></ul></div>
+<div><p><b>论文句式</b></p><ul>
+<li>「准则权重由 AHP 确定，判断矩阵见表 X，λ<sub>max</sub>=…，CR=…&lt;0.1。」</li>
+<li>「教学质量权重最高（0.467），反映…；安全权重低不等于不重要，它是入围门槛而非区分项。」</li></ul></div></div></section>
+<section class="slide"><div class="kicker">方法二 · 熵值法</div><h2>熵值法：让数据自己说话</h2><p class="sub">Entropy Method，客观赋权。</p><ul><li>某指标在各方案间差异越大（熵越小），越能区分方案，权重越大。</li><li>所有方案都差不多 → 对排名没贡献，权重接近 0。</li><li>适用：方案数 ≥ 5、指标可量化、想避免主观随意。</li><li>可与 AHP 组合：熵值定客观权重，AHP 定主观权重。</li></ul><div class="formula">识别信号：有完整数据矩阵、没人能拍板权重、怕被质疑主观——上熵值法做对照。</div></section>
+
+<section class="slide"><div class="kicker">方法二 · 熵值法</div><h2>计算步骤</h2><ul><li>Step 1 极差标准化 z<sub>ij</sub> ∈ [0,1]（零值平移微小量）</li><li>Step 2 比重 p<sub>ij</sub> = z<sub>ij</sub> / Σ<sub>i</sub> z<sub>ij</sub></li><li>Step 3 熵值 e<sub>j</sub> = −(1/ln m) Σ<sub>i</sub> p<sub>ij</sub> ln p<sub>ij</sub></li><li>Step 4 差异系数 d<sub>j</sub> = 1 − e<sub>j</sub></li><li>Step 5 权重 w<sub>j</sub> = d<sub>j</sub> / Σ d<sub>j</sub>；Step 6 得分 S<sub>i</sub> = Σ w<sub>j</sub>z<sub>ij</sub></li></ul></section>
+
+
+<section class="slide dense"><div class="kicker">方法二 · 熵值法 · 算例细节</div><h2>算例中间步骤：标准化 Z 与比重 P</h2>
+<table><tr><th>城市</th><th>经济 z / p</th><th>教育 z / p</th><th>卫生 z / p</th><th>环境 z / p</th></tr>
+<tr><td>甲</td><td>0.773 / 0.309</td><td>0.444 / 0.186</td><td>1.000 / 0.400</td><td>0.167 / 0.070</td></tr>
+<tr><td>乙</td><td>0.182 / 0.073</td><td>1.000 / 0.419</td><td>0.125 / 0.050</td><td>0.708 / 0.298</td></tr>
+<tr><td>丙</td><td>1.000 / 0.400</td><td>0 / 0</td><td>0.500 / 0.200</td><td>0 / 0</td></tr>
+<tr><td>丁</td><td>0 / 0</td><td>0.667 / 0.279</td><td>0 / 0</td><td>1.000 / 0.421</td></tr>
+<tr><td>戊</td><td>0.545 / 0.218</td><td>0.278 / 0.116</td><td>0.875 / 0.350</td><td>0.500 / 0.211</td></tr></table>
+<p>p 列和为 1；p=0 时约定 p·ln p = 0（代码里加 1e−12 防 log(0)）。卫生列 p 最集中 → 熵最小（0.749）→ 权重最大。</p></section>
+<section class="slide"><div class="kicker">方法二 · 熵值法 · 算例</div><h2>算例：五城市四指标</h2><table><tr><th>城市</th><th>经济</th><th>教育</th><th>卫生</th><th>环境</th></tr><tr><td>甲</td><td>85</td><td>78</td><td>90</td><td>72</td></tr><tr><td>乙</td><td>72</td><td>88</td><td>76</td><td>85</td></tr><tr><td>丙</td><td>90</td><td>70</td><td>82</td><td>68</td></tr><tr><td>丁</td><td>68</td><td>82</td><td>74</td><td>92</td></tr><tr><td>戊</td><td>80</td><td>75</td><td>88</td><td>80</td></tr></table><p>预判：哪列权重最大？极差最大的是环境（24）——但熵看分布形状，不只看极差。</p></section>
+
+<section class="slide"><div class="kicker">方法二 · 熵值法 · 算例</div><h2>熵、权重与排名</h2><table><tr><th>指标</th><th>经济</th><th>教育</th><th>卫生</th><th>环境</th></tr><tr><td>熵 e</td><td>0.778</td><td>0.798</td><td>0.749</td><td>0.770</td></tr><tr><td>权重 w</td><td>0.245</td><td>0.224</td><td><b>0.277</b></td><td>0.254</td></tr></table><p class="big">综合得分：甲 0.608 ＞ 戊 0.565 ＞ 乙 0.483 ＞ 丁 0.403 ＞ 丙 0.384</p><p>卫生权重最高：分布最不均匀、最能区分五座城市。缺点提醒：区分度 ≠ 重要性。</p></section>
+
+
+<section class="slide dense"><div class="kicker">互动 ⑥ · 熵值法</div><h2>改一个数据，看权重与排名怎么变</h2>
+<p>五城市算例：拖动「甲的卫生分」（原 90），熵值权重与综合得分实时重算。</p>
+<label class="big">甲 · 卫生：<span id="entVal">90</span></label>
+<input type="range" id="entSlider" min="70" max="100" step="1" value="90">
+<div class="cols"><div><p><b>指标权重</b></p><div id="entW"></div></div>
+<div><p><b>综合得分</b></p><div id="entS"></div></div></div>
+<p class="small">一个数据动，四列权重全动——熵值权重是样本集的函数，增删方案必须重算。</p></section>
+
+<section class="slide dense"><div class="kicker">方法二 · 熵值法 · 细节</div><h2>熵值法常见错误、代码与论文句式</h2>
+<div class="cols"><div><ul>
+<li>成本型没翻转就标准化，方向全反。</li>
+<li>方案只有 2–3 个还用熵值：熵估计极不稳定。</li>
+<li>把「权重高」写成「最重要」：它只是最能区分。</li>
+<li>指标强相关时重复记分，先查相关矩阵。</li></ul>
+<p>句式：「熵值法给出客观权重（表 X），卫生权重最高（0.277），因其在五市间区分度最大；与 AHP 权重对照后排名不变。」</p></div>
+<pre class="small-code">Z = (X - X.min(0)) / (X.max(0)-X.min(0))
+P = Z / Z.sum(0)
+e = -(P*np.log(P+1e-12)).sum(0)/np.log(len(X))
+w = (1-e)/(1-e).sum()
+S = Z @ w</pre></div></section>
+<section class="slide"><div class="kicker">方法三 · 主成分分析</div><h2>PCA：先降维，再评价</h2><ul><li>指标多且相关时直接加权 = 重复记分；PCA 压缩为少数正交主成分。</li><li>Step 1 z-score 标准化 → Step 2 相关矩阵 R → Step 3 特征分解 Ru<sub>k</sub>=λ<sub>k</sub>u<sub>k</sub></li><li>Step 4 累计贡献率达 80–85% 或 λ&gt;1 选成分 → Step 5 得分 F<sub>ik</sub>=Σu<sub>jk</sub>z<sub>ij</sub></li><li>PCA 是降维工具，做评价要额外论证方向与合成规则。</li></ul></section>
+
+
+<section class="slide dense"><div class="kicker">方法三 · PCA · 细节</div><h2>PCA 步骤细节：相关矩阵先行</h2>
+<ul><li>Step 1 成本型先翻转，再 z-score；不标准化时大数值指标主导方差。</li>
+<li>Step 2 相关矩阵 R：本例 r 多在 0.93–0.997，适合降维；若 r 普遍 &lt; 0.3，PCA 没意义。</li>
+<li>Step 3 特征分解 R u<sub>k</sub> = λ<sub>k</sub> u<sub>k</sub>；Σλ = 指标数（相关矩阵对角为 1）。</li>
+<li>Step 4 选成分：累计贡献率 ≥ 80–85% 或 λ &gt; 1，两条规则冲突时说明理由。</li>
+<li>Step 5 得分 F<sub>ik</sub>=Σ<sub>j</sub>u<sub>jk</sub>z<sub>ij</sub>；多成分时按贡献率加权合成。</li></ul>
+<div class="formula">本例均值 (77.5, 75.3, 83.0, 72.0)，标准差约 (9.35, 9.44, 9.59, 9.27)。</div></section>
+<section class="slide"><div class="kicker">方法三 · PCA · 算例</div><h2>六方案四指标</h2><p>相关系数多在 0.93–0.997，四个指标几乎在说同一件事。</p><div class="formula">λ = (3.924, 0.072, 0.004, 0.0004)，第一主成分贡献率 <b>98.1%</b></div><p>u<sub>1</sub> ≈ (0.504, 0.504, 0.493, 0.498)，近等权，可解释为「综合水平」。</p><p class="big">F1：S3 2.67 ＞ S5 1.45 ＞ … ＞ S4 −2.70</p><p class="small">得分可正可负，0 是平均水平；方向符号按指标含义定。</p></section>
+
+
+<section class="slide dense"><div class="kicker">方法三 · PCA · 算例细节</div><h2>特征值表与成分解释</h2>
+<table><tr><th>成分</th><th>λ</th><th>贡献率</th><th>累计</th><th>取舍</th></tr>
+<tr><td>PC1</td><td>3.924</td><td>98.1%</td><td>98.1%</td><td>保留</td></tr>
+<tr><td>PC2</td><td>0.072</td><td>1.8%</td><td>99.9%</td><td>舍</td></tr>
+<tr><td>PC3</td><td>0.004</td><td>0.09%</td><td>≈100%</td><td>舍</td></tr>
+<tr><td>PC4</td><td>0.0004</td><td>0.01%</td><td>100%</td><td>舍</td></tr></table>
+<p>u<sub>1</sub>=(0.504, 0.504, 0.493, 0.498)：四指标近等权、同号 → 解释为「综合水平」。</p>
+<p>F1：S3 2.67 ＞ S5 1.45 ＞ S1 0.64 ＞ S6 −0.47 ＞ S2 −1.58 ＞ S4 −2.70（0=平均）。</p></section>
+
+<section class="slide dense"><div class="kicker">方法三 · PCA · 细节</div><h2>PCA 常见错误、代码与论文句式</h2>
+<div class="cols"><div><ul>
+<li>成分方向符号任意：整体翻号后按指标含义定正负。</li>
+<li>把 PC1 直接叫「最重要指标」：它是组合，不是原指标。</li>
+<li>样本数 ≤ 指标数还做 PCA：相关矩阵不可靠。</li>
+<li>只报贡献率不解释载荷，评委无法判断合理性。</li></ul>
+<p>句式：「四指标相关系数均 &gt; 0.93，第一主成分贡献率 98.1%、载荷近等权，故以 PC1 得分作为综合水平。」</p></div>
+<pre class="small-code">Z = (X-X.mean(0))/X.std(0,ddof=1)
+R = np.corrcoef(X, rowvar=False)
+val, vec = np.linalg.eigh(R)
+idx = np.argsort(val)[::-1]
+val, vec = val[idx], vec[:,idx]
+F = Z @ vec</pre></div></section>
+<section class="slide"><div class="kicker">方法四 · TOPSIS（补充）</div><h2>TOPSIS：离理想最近</h2><ul><li>正理想解 = 每指标最好值，负理想解 = 最差值。</li><li>Step 1 向量归一化 r<sub>ij</sub>=x<sub>ij</sub>/√Σx<sub>ij</sub>²；Step 2 加权 v<sub>ij</sub>=w<sub>j</sub>r<sub>ij</sub></li><li>Step 3 理想解：效益取 max、成本取 min（最易错！）</li><li>Step 4 贴近度 C<sub>i</sub> = D<sub>i</sub><sup>−</sup>/(D<sub>i</sub><sup>+</sup>+D<sub>i</sub><sup>−</sup>)，越大越好。</li></ul></section>
+
+
+<section class="slide dense"><div class="kicker">方法四 · TOPSIS（补充）· 算例细节</div><h2>算例中间步骤：加权归一化矩阵 V</h2>
+<p>权重 (0.35, 0.25, 0.20, 0.20)，指标 3 成本型。各列范数 (167.7, 161.5, 240.9, 168.4)。</p>
+<table><tr><th>方案</th><th>v₁</th><th>v₂</th><th>v₃*</th><th>v₄</th></tr>
+<tr><td>A</td><td>0.177</td><td>0.121</td><td>0.100</td><td>0.107</td></tr>
+<tr><td>B</td><td>0.163</td><td>0.136</td><td>0.079</td><td>0.097</td></tr>
+<tr><td>C</td><td>0.188</td><td>0.112</td><td>0.125</td><td>0.090</td></tr>
+<tr><td>D</td><td>0.171</td><td>0.130</td><td>0.091</td><td>0.105</td></tr>
+<tr><th>正理想 v⁺</th><td>0.188</td><td>0.136</td><td><b>0.079（取 min）</b></td><td>0.107</td></tr>
+<tr><th>负理想 v⁻</th><td>0.163</td><td>0.112</td><td>0.125（取 max）</td><td>0.090</td></tr></table></section>
+<section class="slide"><div class="kicker">互动 ② · TOPSIS（补充）</div><h2>改一个数据，看贴近度怎么变</h2><p>四方案，权重 (0.35, 0.25, 0.20, 0.20)，指标 3 为成本型。原算例：B 0.662 ＞ D 0.655 ＞ A 0.553 ＞ C 0.315。</p><label class="big">方案 B 指标 1：<span id="topsisVal">78</span></label><input type="range" id="topsisSlider" min="60" max="95" step="1" value="78"><div id="topsisBars"></div><p class="small">B 与 D 原本只差 0.007——拖动看看排名何时翻转，这种接近必须做敏感性分析。</p></section>
+
+
+<section class="slide dense"><div class="kicker">方法四 · TOPSIS（补充）· 细节</div><h2>距离分解、常见错误与论文句式</h2>
+<table><tr><th>方案</th><th>D⁺</th><th>D⁻</th><th>贴近度 C=D⁻/(D⁺+D⁻)</th><th>排名</th></tr>
+<tr><td>A</td><td>0.0279</td><td>0.0346</td><td>0.553</td><td>3</td></tr>
+<tr><td><b>B</b></td><td>0.0268</td><td>0.0524</td><td><b>0.662</b></td><td>1</td></tr>
+<tr><td>C</td><td>0.0545</td><td>0.0250</td><td>0.315</td><td>4</td></tr>
+<tr><td>D</td><td>0.0219</td><td>0.0415</td><td>0.655</td><td>2</td></tr></table>
+<ul><li>错误高频：成本型正理想取了 max；归一化后又重复加权。</li>
+<li>B 与 D 差 0.007：必须报敏感性，不能只报「B 第一」。</li>
+<li>句式：「TOPSIS 贴近度 B=0.662、D=0.655，两者接近；权重扰动 ±10% 后…（结果）。」</li></ul></section>
+<section class="slide"><div class="kicker">方法五 · 模糊评价（补充）</div><h2>模糊综合评价：处理「较好」</h2><ul><li>等级词硬给分数是假精确；用隶属度表达不确定性。</li><li>因素集 U、评语集 V、权重 W、模糊关系矩阵 R。</li><li>合成 B = W∘R，加权平均：b<sub>k</sub> = Σ<sub>j</sub> w<sub>j</sub>r<sub>jk</sub>。</li><li>隶属度来源（专家投票、隶属函数）必须交代。</li></ul></section>
+
+
+<section class="slide dense"><div class="kicker">方法五 · 模糊评价（补充）· 细节</div><h2>隶属度从哪来、算子怎么选</h2>
+<div class="cols"><div><p><b>隶属度来源</b></p><ul>
+<li>专家投票：10 位专家中 6 位评「优秀」→ 0.6。</li>
+<li>隶属函数：三角/梯形函数把数值映射到 [0,1]，拐点要有依据。</li>
+<li>问卷量表：各等级人数占比，样本量一并报告。</li></ul></div>
+<div><p><b>合成算子</b></p><ul>
+<li>加权平均 b<sub>k</sub>=Σw<sub>j</sub>r<sub>jk</sub>：保留全部信息，本册用它。</li>
+<li>取大取小（max-min）：只看最强项，信息丢失多。</li>
+<li>算子选择写进论文，并可换算子做对照。</li></ul></div></div></section>
+<section class="slide"><div class="kicker">方法五 · 模糊评价 · 算例</div><h2>一个方案的评级</h2><p>W = (0.4, 0.3, 0.2, 0.1)，R 为专家隶属度（课堂虚构）。</p><div class="formula">B = WR = (0.49, 0.34, 0.15, 0.02) → 最大隶属度「优秀」</div><div class="formula">等级赋分 (90,75,60,45)：综合分 = 0.49×90+0.34×75+0.15×60+0.02×45 = <b>79.5</b></div><p>自查点：每行隶属度之和为 1，B 之和为 1。</p></section>
+
+
+<section class="slide dense"><div class="kicker">方法五 · 模糊评价（补充）· 算例细节</div><h2>合成中间步骤：每行贡献 w<sub>j</sub>r<sub>jk</sub></h2>
+<table><tr><th>指标（权重）</th><th>优秀</th><th>良好</th><th>一般</th><th>较差</th></tr>
+<tr><td>指标1 (0.4)</td><td>0.24</td><td>0.12</td><td>0.04</td><td>0</td></tr>
+<tr><td>指标2 (0.3)</td><td>0.12</td><td>0.12</td><td>0.06</td><td>0</td></tr>
+<tr><td>指标3 (0.2)</td><td>0.10</td><td>0.06</td><td>0.03</td><td>0.01</td></tr>
+<tr><td>指标4 (0.1)</td><td>0.03</td><td>0.04</td><td>0.02</td><td>0.01</td></tr>
+<tr><th>列和 B</th><th>0.49</th><th>0.34</th><th>0.15</th><th>0.02</th></tr></table>
+<ul><li>最大隶属度「优秀」0.49；赋分 (90,75,60,45) 得 79.5，两口径结论一致。</li>
+<li>常见错误：R 每行和不为 1；隶属度来源不交代；只报等级不报 B 向量。</li>
+<li>句式：「模糊综合评价 B=(0.49,0.34,0.15,0.02)，按最大隶属度为优秀，赋分 79.5。」</li></ul></section>
+<section class="slide"><div class="kicker">组合与选型</div><h2>组合赋权：AHP × 熵值法</h2><div class="formula">乘法合成：w<sub>j</sub> ∝ w<sub>j</sub><sup>AHP</sup> · w<sub>j</sub><sup>熵值</sup>（强调共识）</div><div class="formula">加法合成：w<sub>j</sub> = α·w<sub>j</sub><sup>AHP</sup> + (1−α)·w<sub>j</sub><sup>熵值</sup>（α 要给理由）</div><table><tr><th></th><th>教学</th><th>费用</th><th>交通</th><th>安全</th></tr><tr><td>AHP</td><td>0.467</td><td>0.160</td><td>0.277</td><td>0.095</td></tr><tr><td>乘法合成</td><td>0.456</td><td>0.142</td><td>0.306</td><td>0.096</td></tr></table><p>同时报三组权重排名：一致则稳健，不一致就指出分歧指标。</p></section>
+
+
+<section class="slide dense"><div class="kicker">组合与选型 · 细节</div><h2>组合赋权算例：α 取多少、排名稳不稳</h2>
+<table><tr><th>权重组</th><th>教学</th><th>费用</th><th>交通</th><th>安全</th></tr>
+<tr><td>AHP</td><td>0.467</td><td>0.160</td><td>0.277</td><td>0.095</td></tr>
+<tr><td>熵值（示意）</td><td>0.245</td><td>0.224</td><td>0.277</td><td>0.254</td></tr>
+<tr><td>乘法合成</td><td>0.456</td><td>0.142</td><td>0.306</td><td>0.096</td></tr>
+<tr><td>加法 α=0.5</td><td>0.356</td><td>0.192</td><td>0.277</td><td>0.175</td></tr>
+<tr><td>加法 α=0.7</td><td>0.401</td><td>0.179</td><td>0.277</td><td>0.143</td></tr></table>
+<p>α 是立场参数：偏决策者取大、偏数据取小；α 从 0.3 扫到 0.7 看第一名变不变，扫的过程就是敏感性分析。</p></section>
+<section class="slide"><div class="kicker">互动 ③ · 选型决策</div><h2>点你的处境，看推荐方法</h2><table id="selTable"><tr><th>你的处境</th><th>先用</th><th>再配</th></tr>
+<tr class="scenario"><td>只有专家判断、指标分层</td><td>AHP</td><td>敏感性分析</td></tr>
+<tr class="scenario"><td>完整数据矩阵、怕主观质疑</td><td>熵值法</td><td>AHP 对照</td></tr>
+<tr class="scenario"><td>指标多且强相关</td><td>PCA</td><td>成分解释</td></tr>
+<tr class="scenario"><td>已有权重、要贴近度</td><td>TOPSIS（补充）</td><td>AHP/熵值供权</td></tr>
+<tr class="scenario"><td>等级词、问卷量表</td><td>模糊评价（补充）</td><td>AHP 供权</td></tr>
+<tr class="scenario"><td>要最终推荐且怕翻车</td><td>组合赋权</td><td>三组排名对照</td></tr></table><p class="small">没有「最先进」的方法，只有与数据和问题匹配的方法。</p></section>
+
+<section class="slide"><div class="kicker">互动 ④ · 权重翻转</div><h2>权重变多少，推荐就改变？</h2><p>练习五：标准化后 A(1,0)、B(0,1)、C(1/3, 0.6)，指标 1 权重为 w。</p><div class="cols"><div><label class="big">w = <span id="flipVal">0.60</span></label><input type="range" id="flipSlider" min="0" max="1" step="0.01" value="0.6"><div id="flipBars"></div><p id="flipMsg" class="big"></p></div>
+<svg viewBox="0 0 520 360" width="100%"><line x1="50" y1="320" x2="500" y2="320" stroke="#999"/><line x1="50" y1="320" x2="50" y2="20" stroke="#999"/><line x1="50" y1="320" x2="500" y2="20" stroke="#2d7a78" stroke-width="4"/><line x1="50" y1="20" x2="500" y2="320" stroke="#b07d2b" stroke-width="4"/><line x1="50" y1="140" x2="500" y2="230" stroke="#68737a" stroke-width="3" stroke-dasharray="8 6"/><circle cx="275" cy="170" r="8" fill="#b42318"/><text x="285" y="160" font-size="24">翻转点 w=0.5</text><text x="455" y="45" font-size="26" fill="#2d7a78">A</text><text x="455" y="345" font-size="26" fill="#b07d2b">B</text><text x="455" y="215" font-size="26" fill="#68737a">C</text><text x="250" y="352" font-size="22">w →</text></svg></div></section>
+
+
+<section class="slide dense"><div class="kicker">敏感性分析 · 细节</div><h2>敏感性怎么做才算数</h2>
+<table><tr><th>扰动方式</th><th>做法</th><th>报告什么</th></tr>
+<tr><td>单权重扫描</td><td>某权重从 0 扫到 1，其余按比例缩放</td><td>翻转点（如教学权重 &gt; 0.62 时 A 反超 B）</td></tr>
+<tr><td>±10–20% 扰动</td><td>每权重轮流放大/缩小并归一化</td><td>排名变化表</td></tr>
+<tr><td>换方法对照</td><td>AHP / 熵值 / 组合三组权重各算一遍</td><td>三组排名是否一致</td></tr>
+<tr><td>删方案检验</td><td>去掉最后一名重算</td><td>前三名顺序变不变（排名反转）</td></tr></table>
+<p>结论句式：「教学权重升到 0.62 前 B 始终第一；超过后 A 反超，0.65 后 C 第一。」——带区间的推荐才是可辩护的推荐。</p></section>
+<section class="slide"><div class="kicker">真题指向</div><h2>IMMC 真题里怎么用</h2><table><tr><th>年份</th><th>题目</th><th>综合评价用法</th></tr><tr><td>2021</td><td>谁是史上最佳运动员？</td><td>指标设计 + 权重敏感性</td></tr><tr><td>2023</td><td>一块地的最佳用途</td><td>AHP 权重 + 情景复评</td></tr><tr><td>2024</td><td>给家庭匹配合适的宠物</td><td>硬约束筛选 + 加权评分、翻转点</td></tr><tr><td>2026</td><td>大型保护区的野生动物保护</td><td>风险指标 + 配置优先级</td></tr></table><p>题目给了「最佳/适合/优先」，没给权重——权重怎么来，就是你的建模工作。</p></section>
+
+<section class="slide"><div class="kicker">论文表达</div><h2>把评价写进论文</h2><div class="cols3"><div class="card"><b>指标段</b><p>评什么、方向、数据来源。</p></div><div class="card"><b>权重段</b><p>方法、数值、CR/熵值等检验。</p></div><div class="card"><b>结果段</b><p>得分表、排名、第一名赢在哪。</p></div><div class="card"><b>验证段</b><p>换权重/方法/删方案，翻转点。</p></div><div class="card"><b>建议段</b><p>推荐 + 条件 + 何时改推第二名。</p></div><div class="card gold"><b>自检</b><p>只看指标表、权重表、敏感性图，能复现排名吗？</p></div></div></section>
+
+
+<section class="slide dense"><div class="kicker">论文表达 · 细节</div><h2>五种方法论文句式总表</h2>
+<table><tr><th>方法</th><th>必须报告的数</th><th>一句话模板</th></tr>
+<tr><td>AHP</td><td>判断矩阵、λ<sub>max</sub>、CR、权重</td><td>「CR=0.011&lt;0.1，一致性通过。」</td></tr>
+<tr><td>熵值法</td><td>标准化方式、熵 e、权重</td><td>「卫生区分度最大，权重 0.277。」</td></tr>
+<tr><td>PCA</td><td>相关矩阵、贡献率、载荷</td><td>「PC1 贡献率 98.1%，载荷近等权。」</td></tr>
+<tr><td>TOPSIS</td><td>权重来源、D⁺/D⁻、贴近度</td><td>「B 贴近度 0.662，与 D 接近。」</td></tr>
+<tr><td>模糊评价</td><td>R 来源、B 向量、算子</td><td>「B=(0.49,…)，最大隶属度优秀。」</td></tr></table>
+<p>共同收尾：敏感性区间 + 带条件的推荐。只报排名不报稳健性，等于没做完。</p></section>
+<section class="slide" style="padding-top:36px"><div class="kicker">练习</div><h2>综合练习（点击展开答案）</h2><p>练习一：三准则判断 1比2为2、1比3为4、2比3为2，权重？改成 5 后 CR？</p><button onclick="toggleAns(this)">展开答案</button><div class="ans">完全一致，权重 (4/7, 2/7, 1/7)≈(0.571,0.286,0.143)，CR=0。改成 5：λ<sub>max</sub>≈3.094，CR≈0.081&lt;0.1，仍可接受但接近上限。</div>
+<p>练习二：熵值法新增一座四项全最高的新城市，权重和原排名可能怎样变？</p><button onclick="toggleAns(this)">展开答案</button><div class="ans">各列极差与熵都变，权重与原排名都可能变——熵值权重依赖样本集，增删方案须重算（排名反转风险）。</div>
+<p>练习三：PCA 第一主成分里成本型指标系数为正，会出什么问题？</p><button onclick="toggleAns(this)">展开答案</button><div class="ans">未翻转时成本越高得分越高，排名反了。标准化前先把成本型翻转再做 PCA。</div></section>
+
+<section class="slide"><div class="kicker">附录</div><h2>交稿前自检清单</h2><ul><li>☐ 硬约束先筛选，没有拿去加权</li><li>☐ 每指标有方向、单位、数据来源；成本型已翻转</li><li>☐ 权重有来源：AHP 附 CR，熵值附熵表</li><li>☐ 至少两种权重/方法对照过排名</li><li>☐ 做过权重扰动或翻转点分析</li><li>☐ 推荐带条件，写明何时改推第二名</li></ul><p class="small">来源：本课程 HiMCM-Algorithm 体系（AHP、熵值法、PCA）；TOPSIS、模糊评价为补充。真题只概括题意，原题见 immchallenge.org。算例数据为课堂虚构。</p></section>
+
+<div id="bar"></div>
+<div id="hud"><button class="ghost" onclick="toggleToc()">目录</button><button class="ghost" onclick="go(cur-1)">‹</button><span id="pageNo"></span><button class="ghost" onclick="go(cur+1)">›</button><button class="ghost" onclick="document.documentElement.requestFullscreen()">全屏</button></div>
+<div id="toc"><h2>目录（点击跳转）</h2><div id="tocList"></div><button onclick="toggleToc()">关闭</button></div>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));document.getElementById('pageNo').textContent=(cur+1)+' / '+slides.length;document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%'}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('button,input,#toc,.scenario,a'))return;go(cur+(e.clientX>innerWidth/2?1:-1))});
+const toc=document.getElementById('toc');
+slides.forEach((s,i)=>{const t=(s.querySelector('h1,h2')||{}).textContent||('第'+(i+1)+'页');const b=document.createElement('button');b.textContent=(i+1)+'. '+t;b.onclick=()=>{go(i);toggleToc()};document.getElementById('tocList').appendChild(b)});
+function toggleToc(){toc.classList.toggle('on')}
+function toggleAns(btn){btn.nextElementSibling.classList.toggle('on')}
+document.querySelectorAll('.scenario').forEach(r=>r.onclick=()=>{document.querySelectorAll('.scenario').forEach(x=>x.classList.remove('sel'));r.classList.add('sel')});
+function bars(el,labels,vals,max=1){el.innerHTML=labels.map((l,i)=>`<div class="bar-row"><span>${l}</span><div class="track"><div class="fill" style="width:${Math.max(0,vals[i]/max*100)}%"></div></div><b>${vals[i].toFixed(3)}</b></div>`).join('')}
+/* AHP interactive */
+const scale=[1/9,1/8,1/7,1/6,1/5,1/4,1/3,1/2,1,2,3,4,5,6,7,8,9];
+const pairs=[[0,1,'教学 vs 费用',3],[0,2,'教学 vs 交通',2],[0,3,'教学 vs 安全',4],[1,2,'费用 vs 交通',1/2],[1,3,'费用 vs 安全',2],[2,3,'交通 vs 安全',3]];
+const names=['教学质量','费用','交通','安全'];
+const ahpBox=document.getElementById('ahpSliders');
+pairs.forEach((p,k)=>{const d=document.createElement('div');d.innerHTML=`<label style="font-size:23px">${p[2]}：<b id="ahpV${k}"></b></label><input type="range" min="0" max="16" step="1" id="ahpS${k}">`;ahpBox.appendChild(d);d.querySelector('input').addEventListener('input',calcAHP)});
+function fmt(v){return v>=1?String(Math.round(v)):'1/'+Math.round(1/v)}
+function resetAHP(){pairs.forEach((p,k)=>{document.getElementById('ahpS'+k).value=scale.indexOf(p[3])});calcAHP()}
+function calcAHP(){const A=Array.from({length:4},()=>Array(4).fill(1));
+ pairs.forEach((p,k)=>{const v=scale[+document.getElementById('ahpS'+k).value];document.getElementById('ahpV'+k).textContent=fmt(v);A[p[0]][p[1]]=v;A[p[1]][p[0]]=1/v});
+ let w=[.25,.25,.25,.25];for(let it=0;it<300;it++){const nw=A.map(r=>r.reduce((s,a,j)=>s+a*w[j],0));const t=nw.reduce((a,b)=>a+b,0);w=nw.map(x=>x/t)}
+ const lam=A.map((r,i)=>r.reduce((s,a,j)=>s+a*w[j],0)/w[i]).reduce((a,b)=>a+b,0)/4;
+ const CI=(lam-4)/3,CR=CI/0.90;
+ bars(document.getElementById('ahpBars'),names,w,0.6);
+ document.getElementById('ahpStats').innerHTML=`λ<sub>max</sub>=${lam.toFixed(3)}　CI=${CI.toFixed(4)}　<span class="${CR>=0.1?'warn':'ok'}">CR=${CR.toFixed(3)}${CR>=0.1?' ≥ 0.1，一致性不通过！':' < 0.1，通过'}</span>`;
+ return{w,lam,CR}}
+resetAHP();
+/* TOPSIS interactive */
+function calcTopsis(){const b=+document.getElementById('topsisSlider').value;document.getElementById('topsisVal').textContent=b;
+ const X=[[85,78,120,90],[b,88,95,82],[90,72,150,76],[82,84,110,88]],w=[.35,.25,.20,.20];
+ const norm=[0,1,2,3].map(j=>Math.sqrt(X.reduce((s,r)=>s+r[j]*r[j],0)));
+ const V=X.map(r=>r.map((x,j)=>w[j]*x/norm[j]));
+ const vp=[Math.max(...V.map(r=>r[0])),Math.max(...V.map(r=>r[1])),Math.min(...V.map(r=>r[2])),Math.max(...V.map(r=>r[3]))];
+ const vm=[Math.min(...V.map(r=>r[0])),Math.min(...V.map(r=>r[1])),Math.max(...V.map(r=>r[2])),Math.min(...V.map(r=>r[3]))];
+ const C=V.map(r=>{const dp=Math.hypot(...r.map((x,j)=>x-vp[j])),dm=Math.hypot(...r.map((x,j)=>x-vm[j]));return dm/(dp+dm)});
+ bars(document.getElementById('topsisBars'),['A','B','C','D'],C,0.85);return C}
+document.getElementById('topsisSlider').addEventListener('input',calcTopsis);calcTopsis();
+/* flip interactive */
+function calcFlip(){const w=+document.getElementById('flipSlider').value;document.getElementById('flipVal').textContent=w.toFixed(2);
+ const s=[w,1-w,w/3+0.6*(1-w)];bars(document.getElementById('flipBars'),['A','B','C'],s,1);
+ const win=['A','B','C'][s.indexOf(Math.max(...s))];
+ document.getElementById('flipMsg').textContent=w===0.5?'w=0.5：A 与 B 并列（翻转点）':`当前第一：${win}（翻转点 w=0.5）`;return s}
+document.getElementById('flipSlider').addEventListener('input',calcFlip);calcFlip();
+/* standardization switch */
+const stdData={range:{v:[0.583,0,1,0.333],note:'极差：最好=1、最差=0，间距被极值拉开。'},
+vector:{v:[0.507,0.465,0.537,0.489],note:'向量归一化：数值挤在一起，保留原始比例。'},
+z:{v:[0.247,-1.137,1.236,-0.346],note:'z-score：0 是平均，负数表示低于平均。'},
+cost:{v:[0.417,1,0,0.667],note:'成本型翻转：最小值 B 变最好（1），C 变最差（0）。'}};
+function calcStd(key){const d=stdData[key];const mx=Math.max(...d.v.map(Math.abs),1);
+ document.getElementById('stdBars').innerHTML=['A','B','C','D'].map((l,i)=>`<div class="bar-row"><span>${l}</span><div class="track"><div class="fill" style="width:${Math.max(0,d.v[i]/mx*100)}%"></div></div><b>${d.v[i].toFixed(3)}</b></div>`).join('');
+ document.getElementById('stdNote').textContent=d.note;
+ document.querySelectorAll('#stdSeg button').forEach(b=>b.classList.toggle('off',b.dataset.std!==key));return d.v}
+document.querySelectorAll('#stdSeg button').forEach(b=>b.onclick=()=>calcStd(b.dataset.std));calcStd('range');
+/* entropy interactive */
+function calcEnt(){const h=+document.getElementById('entSlider').value;document.getElementById('entVal').textContent=h;
+ const X=[[85,78,h,72],[72,88,76,85],[90,70,82,68],[68,82,74,92],[80,75,88,80]];
+ const mn=[0,1,2,3].map(j=>Math.min(...X.map(r=>r[j]))),mx=[0,1,2,3].map(j=>Math.max(...X.map(r=>r[j])));
+ const Z=X.map(r=>r.map((x,j)=>(x-mn[j])/(mx[j]-mn[j])));
+ const col=[0,1,2,3].map(j=>Z.reduce((s,r)=>s+r[j],0));
+ const e=[0,1,2,3].map(j=>-Z.reduce((s,r)=>{const p=r[j]/col[j];return s+(p>0?p*Math.log(p):0)},0)/Math.log(5));
+ const d=e.map(x=>1-x),w=d.map(x=>x/d.reduce((a,b)=>a+b,0));
+ const S=Z.map(r=>r.reduce((s,z,j)=>s+z*w[j],0));
+ bars(document.getElementById('entW'),['经济','教育','卫生','环境'],w,0.45);
+ bars(document.getElementById('entS'),['甲','乙','丙','丁','戊'],S,0.85);return{w,S}}
+document.getElementById('entSlider').addEventListener('input',calcEnt);calcEnt();
+
+go(0);
+</script></body></html>
